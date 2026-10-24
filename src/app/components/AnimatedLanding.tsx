@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { lazy, Suspense, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import SlidingBlocks from "./SlidingBlocks";
 import CompanyLogos from "./CompanyLogos";
 import GlobestudioCard from "./GlobestudioCard";
@@ -11,6 +11,22 @@ import { LogoMark } from "./LogoMark";
 // Below the fold, so it loads after the hero instead of with it (~25 KB
 // gzipped: the timeline component plus tailwind-merge for its cn()).
 const CareerTimeline = lazy(() => import("./CareerTimeline"));
+
+// Tailwind's lg. Below it the project cards sit in the page's flow, between
+// the hero copy and the logos; from it they stack top-right. One copy is in
+// the DOM at a time: the Globestudio card carries a live globe, which must
+// not load twice.
+const LARGE = "(min-width: 64rem)";
+const useLarge = () => {
+  const [large, setLarge] = useState(() => window.matchMedia(LARGE).matches);
+  useEffect(() => {
+    const query = window.matchMedia(LARGE);
+    const update = () => setLarge(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return large;
+};
 
 // A link inside the hero copy, underlined like the timeline's links.
 const InlineLink = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -44,40 +60,38 @@ export default function AnimatedLanding() {
     });
   };
 
+  const large = useLarge();
+  // Globestudio → curb → saboteurs → hora cero (a slim line under saboteurs).
+  const cards = (
+    <>
+      <GlobestudioCard />
+      <CurbCard />
+      <SaboteursCard />
+      <HoraCeroCard />
+    </>
+  );
+
   return (
-    // overflow-clip, not hidden: hidden would make this box the scroller
-    // the project cards stick in, and they would never pin.
+    // overflow-clip: nothing in the hero widens the page.
     <main className="bg-[#dedbd1] relative w-full h-full min-h-screen overflow-clip" data-name="alevizio.com">
-      {/* The project cards and the hero: ending this box is what lets the
-          card row (below lg) leave with the hero instead of covering the
-          timeline. It is also the box the background covers: the dithered
-          field (drawn on the GPU, rippling under the mouse) fades out at its
-          foot and scrolls away with it, so the timeline sits on plain colour. */}
+      {/* The hero: the box the background covers. The dithered field (drawn
+          on the GPU, rippling under the mouse) fades out at its foot and
+          scrolls away with it, so the timeline sits on plain colour. */}
       <div className="relative flex flex-col">
       <SlidingBlocks />
-      {/* Project cards. ≥lg (1024px): vertical stack, top-right, 300px wide —
-          absolute, so it scrolls away with the hero instead of covering the
-          timeline's right end (the present) below it.
-          <lg (mobile + tablet + small laptops): a snap-scrolling horizontal row
-          — swipe between Globestudio → curb → saboteurs → hora cero (a slim
-          line under saboteurs in the stack). It is laid out after
-          the hero (order-last, so the source and tab order stay as they were)
-          and sticky: pinned to the bottom of the screen while the hero is on
-          it, then it settles under the logos and scrolls away. The stack
-          waits until lg so the 300px column never collides with the headline
-          on narrow desktops (the overlap clears around 1146px). */}
-      <div className="sticky bottom-4 z-20 order-last mb-[96px] md:mb-[120px] flex flex-row gap-3 overflow-x-auto scroll-px-4 px-4 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:absolute lg:bottom-auto lg:right-8 lg:top-8 lg:mb-0 lg:w-[300px] lg:flex-col lg:overflow-visible lg:px-0 lg:snap-none">
-        <GlobestudioCard />
-        <CurbCard />
-        <SaboteursCard />
-        <HoraCeroCard />
-      </div>
+      {/* Project cards, ≥lg (1024px): a vertical stack, top-right, 300px
+          wide, absolute so it scrolls away with the hero instead of covering
+          the timeline's right end (the present) below it. The stack waits
+          until lg so the column never collides with the headline on narrow
+          desktops (the overlap clears around 1146px). Below lg the cards are
+          in the content, between the copy and the logos. */}
+      {large && <div className="absolute right-8 top-8 z-20 flex w-[300px] flex-col gap-3">{cards}</div>}
 
       {/* Foreground Content */}
-      {/* ≥lg: 140px all round (the cards sit top-right there). Below lg the
-          bottom padding is the gap above the card row, which follows the
-          hero. */}
-      <div className="relative z-10 flex flex-col justify-between items-start p-[60px] md:p-[140px] md:pb-[80px] lg:pb-[140px] max-w-[1440px] min-h-screen">
+      {/* ≥lg: 140px all round (the cards sit top-right there). Below md the
+          bottom padding also holds the 96px fade the timeline paints above
+          itself, so the fade lands on padding and not on the last logo. */}
+      <div className="relative z-10 flex flex-col justify-between items-start p-[60px] pb-[156px] md:p-[140px] md:pb-[80px] lg:pb-[140px] max-w-[1440px] min-h-screen">
         <div className="flex flex-col gap-[96px] items-start">
         {/* The AV mark in 3D: it turns in on load, and once per hover or tap.
             64px tall on phones, 72px from md (the old flat mark was 53px). */}
@@ -182,6 +196,16 @@ export default function AnimatedLanding() {
         </div>
 
         </div>
+
+        {/* Project cards, <lg: a snap-scrolling row in the flow between the
+            copy and the logos, swiped edge to edge, the first card on the
+            copy's left edge. They used to pin to the bottom of the screen
+            and covered whatever text scrolled under them. */}
+        {!large && (
+          <div className="mt-[96px] -mx-[60px] flex flex-row gap-3 self-stretch overflow-x-auto scroll-px-[60px] px-[60px] snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:-mx-[140px] md:scroll-px-[140px] md:px-[140px]">
+            {cards}
+          </div>
+        )}
 
         {/* Companies Section — appears last with gentle fade up */}
         <motion.div
