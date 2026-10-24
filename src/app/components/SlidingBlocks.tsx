@@ -3,10 +3,10 @@ import { useEffect, useRef } from "react";
 // A slow field of noise, quantised to a grid of 16 cells across the screen
 // and dithered between two greys with a 2×2 Bayer screen: flat cells where
 // the field is saturated, dot and checker cells where it is in between, the
-// blobs sliding and shifting as the field moves. It moves in the
-// reference's rhythm: every PERIOD seconds it slides on for SLIDE seconds,
-// eased, along a new random direction, and between slides it creeps, so
-// it never stands still. On load, once
+// blobs sliding and shifting as the field moves. It slides all the time,
+// at the reference's average pace: the pace ebbs and swells over PERIOD
+// seconds, never to a stop, and the direction turns by a random angle each
+// period, eased, so the path meanders and never retraces. On load, once
 // the logo has turned in, the cells come up one by one in a random order,
 // each through the dither, spreading a little from the mark's corner; each
 // load starts somewhere else in the noise, so no two look alike. It
@@ -21,11 +21,10 @@ const LIGHT = "#dedbd1";
 const DARK = "#d3d0c6";
 const CELLS = 16; // cells across the width
 const DOT = 4; // dither cell, CSS px
-const PERIOD = 14; // seconds from one slide to the next, the reference's rhythm
-const SLIDE = 6; // seconds a slide lasts
-const STEP = 0.055; // how far a slide moves the field, in field units
-const CREEP = 0.05; // how far the field wanders between slides, in field units
-const CREEP_RATE: [number, number] = [0.031, 0.023]; // radians per second of that wander, one per axis, so it never retraces
+const PERIOD = 14; // seconds of one swell of the pace and one turn of the direction, the reference's rhythm
+const SPEED = 0.0058; // field units per second on average: the reference's rate of change
+const SWELL = 0.35; // the pace ebbs and swells by this share of itself
+const TURN = Math.PI / 2; // the direction turns by up to this, either way, each period
 const VIGNETTE = 0.12; // darkening at the corners, 0 to 1
 const FADE = 0.4; // share of the height over which the field fades out at the bottom
 const DEVELOP_AT = 0.6; // seconds after load when the field starts to develop
@@ -280,24 +279,28 @@ export default function SlidingBlocks() {
     };
 
     const easeInOut = (x: number) => x * x * (3 - 2 * x);
-    // Where the field is at a time: the slides so far, the current one eased
-    // in, and the creep, a slow wander that never stops.
-    let banked: [number, number] = [0, 0];
-    let direction: [number, number] = [0, 0];
-    let pulse = -1;
-    const offset = (time: number): [number, number] => {
+    // Where the field is: it slides all the time, at a pace that ebbs and
+    // swells over PERIOD but never stops, in a direction that turns by a
+    // random angle each period, eased. Integrated frame by frame.
+    let offset: [number, number] = [0, 0];
+    let lastTime = 0;
+    let turnFrom = Math.random() * Math.PI * 2;
+    let turnTo = turnFrom;
+    let period = -1;
+    const moveTo = (time: number): [number, number] => {
       const k = Math.floor(time / PERIOD);
-      if (k !== pulse) {
-        banked = [banked[0] + STEP * direction[0], banked[1] + STEP * direction[1]];
-        const angle = Math.random() * Math.PI * 2;
-        direction = [Math.cos(angle), Math.sin(angle)];
-        pulse = k;
+      if (k !== period) {
+        turnFrom = turnTo;
+        turnTo = turnFrom + (Math.random() * 2 - 1) * TURN;
+        period = k;
       }
-      const slid = STEP * easeInOut(Math.min((time - k * PERIOD) / SLIDE, 1));
-      return [
-        banked[0] + direction[0] * slid + CREEP * Math.sin(time * CREEP_RATE[0]),
-        banked[1] + direction[1] * slid + CREEP * Math.cos(time * CREEP_RATE[1]),
-      ];
+      const phase = (time - k * PERIOD) / PERIOD;
+      const angle = turnFrom + (turnTo - turnFrom) * easeInOut(phase);
+      const pace = SPEED * (1 - SWELL * Math.cos(phase * Math.PI * 2));
+      const dt = Math.min(Math.max(time - lastTime, 0), 1);
+      lastTime = time;
+      offset = [offset[0] + Math.cos(angle) * pace * dt, offset[1] + Math.sin(angle) * pace * dt];
+      return offset;
     };
     const draw = (r: Renderer, time: number) => {
       const grown = reduceMotion.matches ? 1 : Math.min(Math.max((time - DEVELOP_AT) / DEVELOP, 0), 1);
@@ -311,7 +314,7 @@ export default function SlidingBlocks() {
       }
       r.gl.uniform4fv(r.uDrops, dropData);
       r.gl.uniform1i(r.uCount, drops.length);
-      r.gl.uniform2fv(r.uOffset, offset(time));
+      r.gl.uniform2fv(r.uOffset, moveTo(time));
       r.gl.drawArrays(r.gl.TRIANGLES, 0, 3);
       if (!shown) {
         shown = true;
