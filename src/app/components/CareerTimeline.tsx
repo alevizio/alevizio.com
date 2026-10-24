@@ -648,13 +648,16 @@ export default function CareerTimeline() {
     // right edge, so with the section full width it runs to the window's edge.
     // Phones: the section is paper, so the hero's background (and the ripples
     // a scrolling thumb leaves) stays in the hero instead of running through
-    // the lines; it fades in over the 96px above, the gap under the cards.
+    // the lines; it fades in over the 96px above, which the hero keeps as
+    // padding under its last logo. The fade interpolates in sRGB: WebKit
+    // mixes "transparent" in oklab as transparent black and painted the
+    // band dark grey on every iPhone.
     // From md the section is clear and the background's last 320px dissolve
     // under its first lines.
     <section
       data-site-nav-inner
       aria-labelledby="career-timeline"
-      className="relative z-10 pb-[60px] md:pb-[140px] max-md:bg-background max-md:before:pointer-events-none max-md:before:absolute max-md:before:inset-x-0 max-md:before:bottom-full max-md:before:h-24 max-md:before:bg-linear-to-b max-md:before:from-transparent max-md:before:to-background"
+      className="relative z-10 pb-[60px] md:pb-[140px] max-md:bg-background max-md:before:pointer-events-none max-md:before:absolute max-md:before:inset-x-0 max-md:before:bottom-full max-md:before:h-24 max-md:before:bg-linear-to-b/srgb max-md:before:from-transparent max-md:before:to-background"
     >
       {/* Set like the logo rows' labels, at 70% ink (5.2:1), the same as
           the timeline's own text.
