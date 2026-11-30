@@ -18,7 +18,7 @@ export default function CurbCard() {
       href="https://curb.guide/"
       target="_blank"
       rel="noopener noreferrer"
-      className="group pixel-corners relative flex w-[68vw] max-w-[320px] shrink-0 snap-start flex-col items-start gap-8 overflow-hidden lg:w-full bg-[#1E1E1E]/[0.06] px-5 py-4 backdrop-blur-sm font-['Instrument_Sans',sans-serif] text-[#1E1E1E] transition-colors hover:bg-[#1E1E1E]/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1E1E1E]"
+      className="group pixel-corners relative flex w-[77vw] max-w-[320px] shrink-0 snap-start flex-col items-start gap-8 overflow-hidden lg:w-full bg-[#1E1E1E]/[0.06] px-5 py-4 backdrop-blur-sm font-['Instrument_Sans',sans-serif] text-[#1E1E1E] transition-colors hover:bg-[#1E1E1E]/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1E1E1E]"
       style={{ fontVariationSettings: "'wdth' 100" }}
       initial={{ opacity: 0, x: 24 }}
       animate={{ opacity: 1, x: 0 }}
@@ -56,8 +56,8 @@ export default function CurbCard() {
       />
       <div className="relative z-10 flex flex-col gap-0.5">
         <div className="text-[14px] font-semibold leading-tight">curb</div>
-        <p className="max-w-[185px] text-balance text-[12px] leading-snug text-[#1E1E1E]/60">
-          know where to park in sf — sweeping times block by block.
+        <p className="max-w-[185px] text-balance text-[12px] leading-snug text-[#1E1E1E]/75">
+          know where to park in sf: sweeping times block by block.
         </p>
       </div>
 

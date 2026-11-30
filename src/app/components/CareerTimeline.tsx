@@ -592,14 +592,14 @@ const life = defineLifeline({
         {
           text: [
             { type: "link", value: "globestudio", href: "https://globestudio.app" },
-            { type: "text", value: " — open-source dotted maps & 3d globes." },
+            { type: "text", value: ": open-source dotted maps & 3d globes." },
           ],
           image: preview("globestudio", "globestudio wrapping a dotted map into a globe"),
         },
         {
           text: [
             { type: "link", value: "curb", href: "https://curb.guide/" },
-            { type: "text", value: " — know where to park in sf. in " },
+            { type: "text", value: ": know where to park in sf. in " },
             { type: "link", value: "SFGate", href: "https://www.sfgate.com/local/article/sf-street-sweeping-app-22317534.php" },
             { type: "text", value: " and The Dissent SF." },
           ],
@@ -608,7 +608,7 @@ const life = defineLifeline({
         {
           text: [
             { type: "link", value: "saboteurs", href: "https://saboteurs.app/" },
-            { type: "text", value: " — squad stealth for iphone, in beta." },
+            { type: "text", value: ": squad stealth for iphone, in beta." },
           ],
           image: preview("saboteurs", "the saboteurs trailer"),
         },
@@ -666,22 +666,22 @@ export default function CareerTimeline() {
           pin at the window's left edge. */}
       <h2
         id="career-timeline"
-        className="px-[60px] text-[clamp(11px,1vw,13px)] font-normal tracking-[0.05em] text-foreground/70 md:px-[140px]"
+        className="px-[28px] text-[clamp(11px,1vw,13px)] font-normal tracking-[0.05em] text-foreground/70 md:px-[140px]"
         style={{ fontVariationSettings: "'wdth' 100" }}
       >
         <span data-site-nav-logo>how i got here</span>
       </h2>
       {/* Phones: the vertical list in the page's flow (no height, so its
           scroll box never scrolls); its own 24px gutter tops the left up to
-          the page's 60px and is all of the right one, which gives the lines
-          238px on a 402px phone rather than 202. It runs newest first, 2026
+          the page's 28px and is all of the right one, which gives the lines
+          270px on a 402px phone. It runs newest first, 2026
           at the top, so a phone opens on the present the way the rail does.
           md+: the rail, the full width of the window. Once in view it plays
           Lifeline's intro, 1985 to 2026, and rests on 2026; the wheel
           scrubs it back while the pointer is on it. Its height fits the
           tallest year (2014: 471px) plus the timeline's 20px top padding;
           raise it if a year grows. */}
-      <div className="pl-[36px] md:h-[491px] md:pl-0">
+      <div className="pl-[4px] md:h-[491px] md:pl-0">
         <Lifeline
           mode="embed"
           markers={markers}

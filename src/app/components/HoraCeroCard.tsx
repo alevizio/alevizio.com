@@ -55,7 +55,7 @@ export default function HoraCeroCard() {
       />
       <div className="relative z-10 flex flex-col gap-0.5 whitespace-nowrap">
         <div className="text-[14px] font-semibold leading-tight">hora cero</div>
-        <p className="text-[12px] leading-snug text-[#1E1E1E]/70">buenos aires, 1958</p>
+        <p className="text-[12px] leading-snug text-[#1E1E1E]/75">buenos aires, 1958</p>
       </div>
 
       {/* Cursor-following preview (desktop mouse only) — horacero.app's link
