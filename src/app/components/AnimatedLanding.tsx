@@ -133,7 +133,7 @@ export default function AnimatedLanding() {
             designs product and brand as one system. He was a partner and later
             CEO at Aerolab (8+ years) and led design at Pachama (5+ years,
             acquired by Carbon Direct in 2025), and has worked on product and
-            brand for Planta, Messa, Earthscale, Limai, Fudo, and Djooni.
+            brand for Planta, Messa, Earthscale, Limai, Fudo, Djooni, and Pausa.
           </p>
           {/* It used to be a focus stop nobody could see. */}
           <a className={KEYBOARD_LINK} href="/about">
