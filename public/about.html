@@ -19,9 +19,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://alevizio.com/og-image.png?v=2" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json">
     {
@@ -86,12 +84,12 @@
             {
               "@type": "Question",
               "name": "Who is Alejandro Vizio?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Alejandro Vizio (alevizio) is a product and brand designer based in San Francisco. He is unusual in owning both sides of a company's design — the product (interface, UX, design systems) and the brand (identity, visual language) — and treating them as one system. He was a partner and later CEO at Aerolab and led design at Pachama, now Carbon Direct." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Alejandro Vizio (alevizio) is a product and brand designer based in San Francisco. He is unusual in owning both sides of a company's design, the product (interface, UX, design systems) and the brand (identity, visual language), and treating them as one system. He was a partner and later CEO at Aerolab and led design at Pachama, now Carbon Direct." }
             },
             {
               "@type": "Question",
               "name": "What does Alejandro Vizio do?",
-              "acceptedAnswer": { "@type": "Answer", "text": "He designs product and brand as a single system, so a company's interface and identity feel like one thing — from early concepts to polished design systems used by real people. His work spans product design, interaction design, design systems, and brand identity, with a climate-tech through-line." }
+              "acceptedAnswer": { "@type": "Answer", "text": "He designs product and brand as a single system, so a company's interface and identity feel like one thing, from early concepts to polished design systems used by real people. His work spans product design, interaction design, design systems, and brand identity, with a climate-tech through-line." }
             },
             {
               "@type": "Question",
@@ -115,148 +113,397 @@
     </script>
 
     <style>
-      :root { --ink: #1E1E1E; --cream: #dedbd1; }
+      /* Instrument Sans from this site's own files; the same rules as src/styles/fonts.css. */
+      @font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-stretch: 100%; font-display: swap; src: url('/fonts/instrument-sans-v4-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-stretch: 100%; font-display: swap; src: url('/fonts/instrument-sans-v4-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      :root {
+        --ink: #1E1E1E; --cream: #dedbd1; --line: rgba(30,30,30,0.2);
+        /* The page's large text: the first sentence, the work index, the chapters. */
+        --large: clamp(20px, 2.1vw, 30px);
+        /* The four columns the work index and the timeline share on wide screens. */
+        --cols: minmax(0, 1.2fr) minmax(0, 2fr) 6.5em 7.5em;
+      }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body {
         background: var(--cream); color: var(--ink);
         font-family: "Instrument Sans", system-ui, sans-serif;
-        line-height: 1.6; font-size: 17px;
+        font-variation-settings: "wdth" 100;
+        font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55;
         -webkit-font-smoothing: antialiased;
       }
-      .wrap { max-width: 720px; margin: 0 auto; padding: 72px 28px 120px; }
-      a { color: var(--ink); }
-      .logo { display: inline-block; width: 60px; height: auto; margin-bottom: 56px; }
-      .logo svg { display: block; width: 100%; height: auto; }
-      h1 { font-size: clamp(34px, 6vw, 52px); font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
-      .role { font-size: 18px; opacity: 0.6; margin-top: 14px; }
-      h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.5; font-weight: 500; margin: 56px 0 18px; }
-      p { margin-bottom: 20px; max-width: 62ch; }
-      .lede { font-size: 20px; margin-top: 40px; }
-      ul { list-style: none; }
-      .work li { padding: 12px 0; border-bottom: 1px solid rgba(30,30,30,0.12); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-      .work .co { font-weight: 500; }
-      .work .meta { opacity: 0.55; font-size: 15px; }
+      /* The homepage's frame: the same margins, mark and headline size, so
+         the three pages sit on one grid. */
+      .wrap { max-width: 1440px; padding: 60px 28px 96px; }
+      /* Links answer the pointer like the homepage's: the underline goes from grey to ink. */
+      a { color: var(--ink); text-decoration-color: rgba(30,30,30,0.4); text-underline-offset: 2px; transition: text-decoration-color 300ms, opacity 300ms; }
+      a:hover { text-decoration-color: var(--ink); }
+      a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      .top { display: flex; flex-direction: column; align-items: flex-start; gap: 96px; margin-bottom: 64px; }
+      /* The mark answers the pointer by turning, as on the homepage (the
+         script under it adds .turns). Without the script, or with reduced
+         motion, it dims instead. */
+      .logo { display: block; height: 64px; }
+      .logo:hover { opacity: 0.6; }
+      .logo svg { display: block; height: 100%; width: auto; overflow: visible; }
+      h1 { font-size: clamp(28px, 4vw, 52px); font-weight: 400; line-height: 1.05; text-wrap: balance; }
+      .role { opacity: 0.7; margin-top: 16px; }
+
+      /* A section: its title, set like the homepage's "how i got here", and
+         its content. From 1024px they sit side by side and the title stays
+         in view while its section scrolls. */
+      .section { border-top: 1px solid var(--line); padding: 28px 0 48px; }
+      .section > h2 { font-size: 13px; font-weight: 400; letter-spacing: 0.05em; text-transform: lowercase; opacity: 0.7; margin-bottom: 20px; }
+      p, dd { max-width: 62ch; text-wrap: pretty; }
+      .prose p + p { margin-top: 20px; }
+      .prose .lede { font-size: var(--large); line-height: 1.25; max-width: 30em; margin-bottom: 28px; }
+
+      /* Selected work: a text index. A row with a case study is a link, and
+         with a mouse it shows that case study's film beside the cursor (the
+         script at the foot of the page), as the homepage's logos do. */
+      ul, ol { list-style: none; }
+      .index li, .chapter { border-bottom: 1px solid var(--line); }
+      .row, .chapter summary { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 2px; align-items: baseline; padding: 16px 0; }
+      .row { grid-template-areas: "co go" "meta when"; text-decoration: none; }
+      .index li:first-child .row { padding-top: 0; }
+      .co { grid-area: co; font-size: var(--large); line-height: 1.25; }
+      .meta { grid-area: meta; opacity: 0.7; font-size: 15px; }
+      .when { grid-area: when; justify-self: end; opacity: 0.7; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .go { grid-area: go; font-size: 13px; letter-spacing: 0.05em; opacity: 0.7; white-space: nowrap; transition: opacity 300ms; }
+      .go span { display: inline-block; transition: translate 300ms; }
+      a.row:hover .go, a.row:focus-visible .go { opacity: 1; }
+      a.row:hover .go span { translate: 4px 0; }
+      .peek { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; opacity: 0; transition: opacity 250ms; }
+      .peek > div { width: 320px; overflow: hidden; border-radius: 8px; background: var(--ink); box-shadow: 0 24px 64px -16px rgba(30,30,30,0.45); scale: 0.92; transition: scale 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+      .peek.on { opacity: 1; }
+      .peek.on > div { scale: 1; }
+      .peek video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+      .peek p { background: var(--cream); padding: 8px 12px; font-size: 11px; letter-spacing: 0.05em; line-height: 1.5; }
+
       .faq dt { font-weight: 500; margin-top: 26px; }
-      .faq dd { margin: 8px 0 0; opacity: 0.85; }
+      .faq dt:first-child { margin-top: 0; }
+      .faq dd { margin-top: 8px; opacity: 0.85; }
+
+      /* How I got here: five chapters, the newest first and open. Each is a
+         details element, so the years of a closed one are still in the HTML. */
+      .chapters { margin-top: 28px; border-top: 1px solid var(--line); }
+      /* A chapter's row: its name, its years and the arrow on one line. */
+      .chapter summary { grid-template-columns: 1fr auto auto; grid-template-areas: "co when go"; cursor: pointer; }
+      .chapter summary::-webkit-details-marker { display: none; }
+      .arrow { grid-area: go; justify-self: end; transition: rotate 300ms, translate 300ms; }
+      .chapter[open] .arrow { rotate: 180deg; }
+      .chapter summary:hover .arrow { translate: 0 3px; }
+      .chapter[open] summary:hover .arrow { translate: 0 -3px; }
+      .timeline { padding: 0 0 24px; }
+      .timeline li { display: grid; grid-template-columns: 3.5em 1fr; column-gap: 16px; padding: 8px 0; }
+      .timeline time { opacity: 0.7; font-variant-numeric: tabular-nums; } /* 5.1:1, like the homepage timeline's years */
+      .timeline p { grid-column: 2; }
+      .timeline p + p { margin-top: 6px; }
+
       .links a { margin-right: 18px; opacity: 0.7; text-decoration: none; border-bottom: 1px solid rgba(30,30,30,0.25); padding-bottom: 1px; }
       .links a:hover { opacity: 1; }
       .mentions li { padding: 6px 0; }
+      .mentions li:first-child { padding-top: 0; }
       .mentions a { opacity: 0.7; text-decoration: none; border-bottom: 1px solid rgba(30,30,30,0.25); padding-bottom: 1px; }
       .mentions a:hover { opacity: 1; }
-      .home { display: inline-block; margin-top: 64px; opacity: 0.6; font-size: 15px; }
-      footer { margin-top: 80px; font-size: 14px; opacity: 0.45; }
-      .timeline { list-style: none; }
-      .timeline li { display: grid; grid-template-columns: 3.5em 1fr; column-gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(30,30,30,0.12); }
-      .timeline time { opacity: 0.7; font-variant-numeric: tabular-nums; } /* 5.1:1, like the homepage timeline's years */
-      .timeline p { grid-column: 2; margin: 0; }
-      .timeline p + p { margin-top: 6px; }
+      .foot { border-top: 1px solid var(--line); padding-top: 28px; font-size: 14px; }
+      .foot p { opacity: 0.7; margin-top: 16px; }
+      .home { opacity: 0.7; font-size: 15px; }
+      .home:hover { opacity: 1; }
+
+      @media (min-width: 48rem) {
+        .wrap { padding: 140px; }
+        .top { margin-bottom: 96px; }
+        .logo { height: 72px; }
+      }
+      @media (min-width: 64rem) {
+        .section, .foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: 40px; align-items: baseline; }
+        .section { padding: 40px 0 72px; }
+        .section > h2 { position: sticky; top: 32px; margin: 0; }
+        .foot { padding-top: 40px; }
+        .foot p { margin: 0; }
+      }
+      @media (min-width: 80rem) {
+        .row, .chapter summary { grid-template-columns: var(--cols); column-gap: 24px; padding: 18px 0; }
+        .row { grid-template-areas: "co meta when go"; }
+        .chapter summary { grid-template-areas: "co co when go"; }
+        .meta, .when { font-size: inherit; }
+        .when { justify-self: start; }
+        .go { justify-self: end; }
+        /* The years stand under the names, their lines under the roles. */
+        .timeline li { grid-template-columns: var(--cols); column-gap: 24px; }
+        .timeline p { grid-column: 2 / -1; }
+      }
+      /* Going between this site's pages is a short cross-fade, not a cut
+         (browsers without it just cut). */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+        .logo.turns:hover { opacity: 1; }
+        .chapter[open] > ol { animation: chapter-in 400ms cubic-bezier(0.22, 1, 0.36, 1); }
+      }
+      @keyframes chapter-in { from { opacity: 0; translate: 0 8px; } }
+      @media (prefers-reduced-motion: reduce) { a, .go, .go span, .arrow, .peek, .peek > div { transition: none; } }
     </style>
   </head>
 
   <body>
     <main class="wrap">
-      <a class="logo" href="/" aria-label="Alejandro Vizio — home">
-        <svg viewBox="0 0 83.1 53" role="img" aria-label="Alejandro Vizio"><path d="M0.0 45.4L4.4 53.0L30.6 7.6L26.2 0.0ZM21.9 7.6L48.1 53.0L52.5 45.4L26.2 0.0ZM43.7 45.4L48.1 53.0L74.3 7.6L69.9 0.0ZM4.4 53.0L26.2 15.1L35.0 15.1L13.1 53.0ZM48.1 53.0L74.3 7.6L83.1 7.6L56.8 53.0ZM74.3 7.6L69.9 0.0L78.7 0.0L83.1 7.6ZM48.1 37.9L26.2 0.0L35.0 0.0L56.8 37.9Z" fill="#DEDBD1"/><path d="M0.0 45.4L4.4 53.0M4.4 53.0L26.2 15.1M13.1 53.0L30.6 22.7M4.4 53.0L13.1 53.0M26.2 15.1L48.1 53.0M48.1 53.0L74.3 7.6M56.8 53.0L83.1 7.6M48.1 53.0L56.8 53.0M74.3 7.6L69.9 0.0M83.1 7.6L78.7 0.0M74.3 7.6L83.1 7.6M69.9 0.0L48.1 37.9M69.9 0.0L78.7 0.0M48.1 37.9L26.2 0.0M52.5 30.3L35.0 0.0M26.2 0.0L0.0 45.4M26.2 0.0L35.0 0.0" fill="none" stroke="#1E1E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <header class="top">
+        <a class="logo" href="/" aria-label="Alejandro Vizio, home">
+          <svg viewBox="0 0 83.1 53" role="img" aria-label="Alejandro Vizio"><path class="mark-fill" d="M0.0 45.4L4.4 53.0L30.6 7.6L26.2 0.0ZM21.9 7.6L48.1 53.0L52.5 45.4L26.2 0.0ZM43.7 45.4L48.1 53.0L74.3 7.6L69.9 0.0ZM4.4 53.0L26.2 15.1L35.0 15.1L13.1 53.0ZM48.1 53.0L74.3 7.6L83.1 7.6L56.8 53.0ZM74.3 7.6L69.9 0.0L78.7 0.0L83.1 7.6ZM48.1 37.9L26.2 0.0L35.0 0.0L56.8 37.9Z" fill="#DEDBD1"/><path class="mark-lines" d="M0.0 45.4L4.4 53.0M4.4 53.0L26.2 15.1M13.1 53.0L30.6 22.7M4.4 53.0L13.1 53.0M26.2 15.1L48.1 53.0M48.1 53.0L74.3 7.6M56.8 53.0L83.1 7.6M48.1 53.0L56.8 53.0M74.3 7.6L69.9 0.0M83.1 7.6L78.7 0.0M74.3 7.6L83.1 7.6M69.9 0.0L48.1 37.9M69.9 0.0L78.7 0.0M48.1 37.9L26.2 0.0M52.5 30.3L35.0 0.0M26.2 0.0L0.0 45.4M26.2 0.0L35.0 0.0" fill="none" stroke="#1E1E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <script>
+          /* The homepage's mark, compiled as it is from src/app/components/logo-mark.ts.
+             When that file changes, make this line again (here and in the other page) with:
+             npx esbuild src/app/components/logo-mark.ts --bundle --format=iife --global-name=AVMark --minify --target=es2015 */
+          var AVMark=(()=>{var I=Object.defineProperty;var Q=Object.getOwnPropertyDescriptor;var nn=Object.getOwnPropertyNames;var tn=Object.prototype.hasOwnProperty;var en=(n,t)=>{for(var e in t)I(n,e,{get:t[e],enumerable:!0})},sn=(n,t,e,s)=>{if(t&&typeof t=="object"||typeof t=="function")for(let c of nn(t))!tn.call(n,c)&&c!==e&&I(n,c,{get:()=>t[c],enumerable:!(s=Q(t,c))||s.enumerable});return n};var cn=n=>sn(I({},"__esModule",{value:!0}),n);var ln={};en(ln,{MARK_HEIGHT:()=>D,MARK_STROKE:()=>Hn,MARK_WIDTH:()=>mn,markFrame:()=>fn});var x=[[-.5,-.5],[-.5,.5],[4.5,.5],[4.5,5.5],[10.5,5.5],[10.5,4.5],[5.5,4.5],[5.5,-.5]],M=x.length,N=[5,5/2,0],u=(n,t,e)=>[n-N[0],t-N[1],e-N[2]],F=[-.5,.5].flatMap(n=>x.map(([t,e])=>u(t,e,n))),W=n=>[[u(-.5,-.5,n),u(-.5,.5,n),u(5+.5,.5,n),u(5+.5,-.5,n)],[u(5-.5,-.5,n),u(5-.5,5+.5,n),u(5+.5,5+.5,n),u(5+.5,-.5,n)],[u(5-.5,5-.5,n),u(5-.5,5+.5,n),u(10+.5,5+.5,n),u(10+.5,5-.5,n)]],Y=Math.sign(x.reduce((n,[t,e],s)=>{let[c,r]=x[(s+1)%M];return n+t*r-c*e},0)),rn=[{normal:[0,0,-1],pieces:W(-.5)},{normal:[0,0,1],pieces:W(.5)},...x.map(([n,t],e)=>{let s=(e+1)%M,[c,r]=x[s],o=Math.hypot(c-n,r-t);return{normal:[Y*(r-t)/o,-Y*(c-n)/o,0],pieces:[[F[e],F[s],F[s+M],F[e+M]]]}})],on=x.flatMap((n,t)=>{let e=(t+1)%M;return[[t,e,0,2+t],[t+M,e+M,1,2+t],[t,t+M,2+(t+M-1)%M,2+t]]}),R=Math.sqrt(2/3),Z=Math.sqrt(3)/2,k=1/Math.sqrt(3),V=[.5*R,Z*R,k],h=[.5*R,-Z*R,k],_=[V[1]*h[2]-V[2]*h[1],V[2]*h[0]-V[0]*h[2],V[0]*h[1]-V[1]*h[0]],K=(n,t,e)=>{let s=n[0]*V[0]+n[1]*h[0]+n[2]*_[0],c=n[0]*V[1]+n[1]*h[1]+n[2]*_[1],r=n[0]*V[2]+n[1]*h[2]+n[2]*_[2];return[t*s+e*r,c,-e*s+t*r]},E=1e-6,$=(n,t,e)=>[n[0]+(t[0]-n[0])*e,n[1]+(t[1]-n[1])*e,n[2]+(t[2]-n[2])*e];function un(n,t,e){let s=0;for(let i=0;i<e.length;i++){let l=e[i],j=e[(i+1)%e.length];s+=l[0]*j[1]-j[0]*l[1]}if(Math.abs(s)<1e-12)return null;let c=Math.sign(s),r=t[0]-n[0],o=t[1]-n[1],a=0,m=1;for(let i=0;i<e.length;i++){let l=e[i],j=e[(i+1)%e.length],P=c*(j[1]-l[1]),y=-c*(j[0]-l[0]),B=P*(n[0]-l[0])+y*(n[1]-l[1]),T=P*r+y*o;if(Math.abs(T)<1e-12){if(B>-1e-9)return null;continue}let O=-B/T;if(T<0?a=Math.max(a,O):m=Math.min(m,O),a>=m)return null}let[H,g,d]=e,b=[g[0]-H[0],g[1]-H[1],g[2]-H[2]],f=[d[0]-H[0],d[1]-H[1],d[2]-H[2]],L=[b[1]*f[2]-b[2]*f[1],b[2]*f[0]-b[0]*f[2],b[0]*f[1]-b[1]*f[0]];if(Math.abs(L[2])<1e-12)return null;let A=i=>{let l=$(n,t,i);return H[2]-(L[0]*(l[0]-H[0])+L[1]*(l[1]-H[1]))/L[2]-l[2]},p=A(a),S=A(m);if(p<=E&&S<=E)return null;if(p>E&&S>E)return[a,m];let G=a+(m-a)*(E-p)/(S-p);return p>E?[a,G]:[G,m]}function an(n,[t,e]){return n.flatMap(([s,c])=>{if(e<=s||t>=c)return[[s,c]];let r=[];return t>s&&r.push([s,t]),e<c&&r.push([e,c]),r})}function z(n){let t=Math.cos(n),e=Math.sin(n),s=F.map(o=>K(o,t,e)),c=rn.map(o=>({front:K(o.normal,t,e)[2]>1e-9,pieces:o.pieces.map(a=>a.map(m=>K(m,t,e)))})),r=[];for(let[o,a,m,H]of on){if(!c[m].front&&!c[H].front)continue;let g=s[o],d=s[a],b=[[0,1]];c.forEach((f,L)=>{if(!(!f.front||L===m||L===H))for(let A of f.pieces){let p=un(g,d,A);p&&(b=an(b,p))}});for(let[f,L]of b)L-f>1e-6&&r.push([$(g,d,f),$(g,d,L)])}return{segments:r,fills:c.filter(o=>o.front).flatMap(o=>o.pieces)}}var C=z(0),U=C.segments.flat().map(n=>n[0]),q=C.segments.flat().map(n=>n[1]),w=Math.min(...U),J=Math.max(...q),D=53,v=D/(J-Math.min(...q)),mn=Math.round((Math.max(...U)-w)*v*10)/10,Hn=Math.round(.045*D*10)/10,X=n=>`${((n[0]-w)*v).toFixed(1)} ${((J-n[1])*v).toFixed(1)}`;function fn(n){let{segments:t,fills:e}=n===0?C:z(n);return{fill:e.map(s=>`M${s.map(X).join("L")}Z`).join(""),lines:t.map(([s,c])=>`M${X(s)}L${X(c)}`).join("")}}return cn(ln);})();
+          /* The turn, as in LogoMark.tsx: on load the bar opens from edge-on into
+             the AV, and a hover or a tap gives it one full turn. Reduced motion
+             keeps it still. It runs here, right under the mark, so the first
+             frame painted is already the opening one. */
+          (function () {
+            var logo = document.querySelector(".logo");
+            var fill = logo.querySelector(".mark-fill");
+            var lines = logo.querySelector(".mark-lines");
+            var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+            var TURN = Math.PI * 2;
+            var INTRO_FROM = TURN * (150 / 360);
+            var turning = false;
+            var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+            var easeInOut = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+            var draw = function (theta) {
+              var frame = AVMark.markFrame(theta);
+              if (fill) fill.setAttribute("d", frame.fill);
+              lines.setAttribute("d", frame.lines);
+            };
+            var turn = function (from, ms, ease) {
+              turning = true;
+              var start = performance.now();
+              var step = function () {
+                var t = Math.min(1, (performance.now() - start) / ms);
+                draw(t === 1 ? 0 : from * (1 - ease(t)));
+                if (t < 1) requestAnimationFrame(step);
+                else turning = false;
+              };
+              requestAnimationFrame(step);
+            };
+            var spin = function (e) {
+              if (turning || still.matches) return;
+              if (e.type === "pointerenter" && e.pointerType !== "mouse") return;
+              turn(-TURN, 1400, easeInOut);
+            };
+            logo.classList.add("turns");
+            logo.addEventListener("pointerenter", spin);
+            logo.addEventListener("pointerdown", spin);
+            if (!still.matches) {
+              draw(INTRO_FROM);
+              turn(INTRO_FROM, 1800, easeOut);
+            }
+          })();
+        </script>
+        <div>
+          <h1>Alejandro Vizio</h1>
+          <p class="role">Product &amp; Brand Designer in San&nbsp;Francisco</p>
+        </div>
+      </header>
 
-      <h1>Alejandro Vizio</h1>
-      <p class="role">Product &amp; Brand Designer — San Francisco</p>
+      <section class="section" aria-labelledby="about">
+        <h2 id="about">About</h2>
+        <div class="prose">
+          <p class="lede">Alejandro Vizio is a product and brand designer based in San Francisco who designs product and brand as <strong>one system</strong>, so a company's interface and its identity feel like a single&nbsp;thing.</p>
+          <p>Most designers do product or brand. Alejandro does both, and treats them as one: the interface, the UX, the design system, and the visual identity, shaped together from early concepts to polished systems used by real&nbsp;people.</p>
+          <p>He was a partner and later CEO at <strong>Aerolab</strong> (8+ years) and led design at <strong>Pachama</strong> (5+ years), a forest-carbon company acquired by <strong>Carbon Direct</strong> in 2025. Climate and sustainability run through his work via Pachama and&nbsp;Earthscale.</p>
+          <p>Beyond that, he has worked on product and brand for Planta, Messa, Earthscale, Limai, Fudo, and Djooni. Outside design, he is also a DJ and music&nbsp;producer.</p>
+        </div>
+      </section>
 
-      <p class="lede">Alejandro Vizio is a product and brand designer based in San Francisco who designs product and brand as <strong>one system</strong> — so a company's interface and its identity feel like a single thing.</p>
-
-      <p>Most designers do product <em>or</em> brand. Alejandro does both, and treats them as one: the interface, the UX, the design system, and the visual identity, shaped together from early concepts to polished systems used by real people.</p>
-
-      <p>He was a partner and later CEO at <strong>Aerolab</strong> (8+ years) and led design at <strong>Pachama</strong> (5+ years) — a forest-carbon company acquired by <strong>Carbon Direct</strong> in 2025. Climate and sustainability run through his work via Pachama and Earthscale.</p>
-
-      <p>Beyond that, he has worked on product and brand for Planta, Messa, Earthscale, Limai, Fudo, and Djooni. Outside design, he is also a DJ and music producer.</p>
-
-      <h2>Selected work</h2>
-      <ul class="work">
-        <li><span class="co">Aerolab</span> <span class="meta">Partner, then CEO · 8+ years</span></li>
-        <li><span class="co">Pachama</span> <span class="meta">Design · 5+ years · climate tech · acquired by Carbon Direct (2025)</span></li>
-        <li><span class="co">Planta</span> <span class="meta">Product &amp; brand</span></li>
-        <li><span class="co">Messa</span> <span class="meta">Product &amp; brand</span></li>
-        <li><span class="co">Earthscale</span> <span class="meta">Product &amp; brand · climate</span></li>
-        <li><span class="co">Limai</span> <span class="meta">Product &amp; brand</span></li>
-        <li><span class="co">Fudo</span> <span class="meta">Product &amp; brand</span></li>
-        <li><span class="co">Djooni</span> <span class="meta">Product &amp; brand</span></li>
-      </ul>
-
-      <h2>Frequently asked</h2>
-      <dl class="faq">
-        <dt>Who is Alejandro Vizio?</dt>
-        <dd>Alejandro Vizio (alevizio) is a product and brand designer based in San Francisco. He is unusual in owning both sides of a company's design — the product (interface, UX, design systems) and the brand (identity, visual language) — and treating them as one system. He was a partner and later CEO at Aerolab and led design at Pachama, now Carbon Direct.</dd>
-
-        <dt>What does Alejandro Vizio do?</dt>
-        <dd>He designs product and brand as a single system, so a company's interface and identity feel like one thing — from early concepts to polished design systems used by real people. His work spans product design, interaction design, design systems, and brand identity, with a climate-tech through-line.</dd>
-
-        <dt>What companies has Alejandro Vizio worked with?</dt>
-        <dd>Aerolab (partner and later CEO, 8+ years) and Pachama (5+ years), a forest-carbon company acquired by Carbon Direct in 2025. On product and brand: Planta, Messa, Earthscale, Limai, Fudo, and Djooni.</dd>
-
-        <dt>Where is Alejandro Vizio based?</dt>
-        <dd>San Francisco, California, USA. He works with startups and technology companies, with a through-line in climate and sustainability via Pachama and Earthscale.</dd>
-
-        <dt>Is Alejandro Vizio also a DJ?</dt>
-        <dd>Yes. Outside of design, Alejandro is a DJ and music producer of electronic music — part of his wider creative life, separate from his professional design practice.</dd>
-      </dl>
+      <section class="section" aria-labelledby="work">
+        <h2 id="work">Selected work</h2>
+        <ul class="index">
+          <li><div class="row"><span class="co">Aerolab</span><span class="meta">Partner, then&nbsp;CEO</span><span class="when">8+ years</span></div></li>
+          <li><a class="row" href="/work/pachama" data-film="/work/pachama-preview.mp4" data-poster="/work/pachama-preview-poster.jpg"><span class="co">Pachama</span><span class="meta">Design&nbsp;· climate tech&nbsp;· acquired by Carbon Direct&nbsp;(2025)</span><span class="when">5+ years</span><span class="go">case study <span aria-hidden="true">→</span></span></a></li>
+          <li><div class="row"><span class="co">Planta</span><span class="meta">Product &amp;&nbsp;brand</span><span class="when">2026</span></div></li>
+          <li><a class="row" href="/work/messa" data-film="/work/messa-preview.mp4" data-poster="/work/messa-preview-poster.jpg"><span class="co">Messa</span><span class="meta">Product &amp;&nbsp;brand</span><span class="when">2026</span><span class="go">case study <span aria-hidden="true">→</span></span></a></li>
+          <li><a class="row" href="/work/earthscale" data-film="/work/earthscale-preview.mp4" data-poster="/work/earthscale-preview-poster.jpg"><span class="co">Earthscale</span><span class="meta">Product &amp; brand&nbsp;·&nbsp;climate</span><span class="when">2025</span><span class="go">case study <span aria-hidden="true">→</span></span></a></li>
+          <li><div class="row"><span class="co">Limai</span><span class="meta">Product &amp;&nbsp;brand</span><span class="when">2025</span></div></li>
+          <li><div class="row"><span class="co">Fudo</span><span class="meta">Product &amp;&nbsp;brand</span><span class="when">2025</span></div></li>
+          <li><div class="row"><span class="co">Djooni</span><span class="meta">Product &amp;&nbsp;brand</span><span class="when">2026</span></div></li>
+          <li><a class="row" href="/work/pausa" data-film="/work/pausa-preview.mp4" data-poster="/work/pausa-preview-poster.jpg"><span class="co">Pausa</span><span class="meta">Product &amp;&nbsp;brand</span><span class="when">2026</span><span class="go">case study <span aria-hidden="true">→</span></span></a></li>
+        </ul>
+      </section>
 
       <!-- The timeline at the foot of the homepage, line for line, for
-           crawlers that never run its script. Change the two together. -->
-      <h2 id="timeline">How I got here</h2>
-      <p>The timeline at the foot of <a href="/">alevizio.com</a>, in his own words.</p>
-      <ol class="timeline">
-        <li><time datetime="1985">1985</time><p>born in Buenos Aires,&nbsp;Argentina.</p></li>
-        <li><time datetime="1986">1986</time><p>moved to Madrid,&nbsp;Spain.</p><p>Argentina won the World&nbsp;Cup.</p></li>
-        <li><time datetime="1989">1989</time><p>primary school at <a href="https://www.madrid-soto.kingscollegeschools.org/en">King's College</a> in&nbsp;Madrid.</p></li>
-        <li><time datetime="1995">1995</time><p>moved to the US, to Lake Forest,&nbsp;Illinois.</p><p>started junior high&nbsp;there.</p></li>
-        <li><time datetime="1998">1998</time><p>back to Buenos Aires, to <a href="https://stgeorges.edu.ar/">St George's&nbsp;College</a>.</p></li>
-        <li><time datetime="2000">2000</time><p>started <a href="https://soundcloud.com/alevizio">djing</a> at fiestas de&nbsp;15.</p></li>
-        <li><time datetime="2003">2003</time><p>finished high&nbsp;school.</p></li>
-        <li><time datetime="2004">2004</time><p>started graphic design at&nbsp;<a href="https://www.ort.edu.ar/">ORT</a>.</p></li>
-        <li><time datetime="2006">2006</time><p>finished graphic design at <a href="https://www.ort.edu.ar/">ORT</a>, then started visual communication design at&nbsp;<a href="https://unr.edu.ar/">UNR</a>.</p><p>digital image design at <a href="https://www.imagecampus.edu.ar/">Image&nbsp;Campus</a>.</p></li>
-        <li><time datetime="2007">2007</time><p>graphic designer at <a href="https://www.arthur-newton.com/">Arthur Newton&nbsp;Communications</a>.</p><p>a year of web design at <a href="https://www.imagecampus.edu.ar/">Image&nbsp;Campus</a>.</p></li>
-        <li><time datetime="2008">2008</time><p>ran <a href="https://www.adidas.com.ar/">adidas</a>' Proyecto Potreros at <a href="https://www.arthur-newton.com/">Arthur Newton Communications</a>: football pitches in 23&nbsp;towns.</p></li>
-        <li><time datetime="2009">2009</time><p>art direction at&nbsp;Underground.</p></li>
-        <li><time datetime="2010">2010</time><p>Potreros won a silver&nbsp;FIP.</p></li>
-        <li><time datetime="2012">2012</time><p>joined <a href="https://aerolab.co/">Aerolab</a>, founded by <a href="https://www.linkedin.com/in/robertogonzalez/">Roberto&nbsp;Gonzalez</a> and <a href="https://www.linkedin.com/in/agustinlinenberg/">Agustin&nbsp;Linenberg</a>, as art director and third&nbsp;partner.</p></li>
-        <li><time datetime="2013">2013</time><p>creative director at&nbsp;<a href="https://aerolab.co/">Aerolab</a>.</p><p><a href="https://en.wikipedia.org/wiki/Lemon_Wallet">Lemon Wallet</a>'s marketing&nbsp;site.</p><p><a href="https://www.mural.co/">MURAL</a>'s first branding, back when it was&nbsp;Mural.ly.</p><p><a href="https://github.com/spolu/breach_core">Breach</a>, a browser in JavaScript, and <a href="https://acanohayluz.com/">AcáNoHayLuz</a>, a map of power&nbsp;cuts.</p></li>
-        <li><time datetime="2014">2014</time><p><a href="https://www.linkedin.com/in/heyimjuani/">Juani&nbsp;Ruiz&nbsp;Echazu</a> joined <a href="https://aerolab.co/">Aerolab</a> as the fourth&nbsp;partner.</p><p><a href="https://en.wikipedia.org/wiki/Popcorn_Time">Popcorn Time</a> launched: movies streamed over BitTorrent, to more than 100 million&nbsp;people.</p><p>took Popcorn Time to <a href="https://www.ycombinator.com/">Y Combinator</a> on my first trip to San Francisco; didn't get&nbsp;in.</p><p>helped organize <a href="https://aerolab.co/jsconf">JSConf Argentina</a> and did all its&nbsp;visuals.</p><p><a href="https://www.indiegogo.com/en/projects/josevigil/gesturekit-gesture-commands-for-mobile-interfaces">GestureKit</a> and its Indiegogo&nbsp;launch.</p></li>
-        <li><time datetime="2015">2015</time><p>a new mobile banking app for <a href="https://aerolab.co/banco-galicia">Banco&nbsp;Galicia</a>.</p><p>a new brand and apps for Streema's <a href="https://aerolab.co/simpleradio">Simple&nbsp;Radio</a>.</p><p>taught <a href="https://platzi.com/cursos/product-designer/">product design</a> at <a href="https://platzi.com/">Platzi</a>, in&nbsp;Bogotá.</p></li>
-        <li><time datetime="2017">2017</time><p>moved to San Francisco as <a href="https://aerolab.co/">Aerolab</a>'s US&nbsp;manager.</p><p>taught UX design at <a href="https://www.digitalhouse.com/">Digital&nbsp;House</a>.</p><p>took <a href="https://pampawarro.org/">Pampa Warro</a> to <a href="https://fuegoaustral.org/">Fuego Austral</a>, for the first&nbsp;time.</p></li>
-        <li><time datetime="2018">2018</time><p>became <a href="https://aerolab.co/">Aerolab</a>'s&nbsp;CEO.</p><p><a href="https://aerolab.co/cartoon-network">Cartoon Network's&nbsp;site</a>.</p><p><a href="https://uselullaby.com/">Lullaby</a>, a free treatment for&nbsp;tinnitus.</p><p><a href="https://www.su.org/">Singularity University</a>'s executive program in&nbsp;innovation.</p><p>joined <a href="https://eonetwork.org/">EO</a>, the Entrepreneurs'&nbsp;Organization.</p><p>my O-1B visa for individuals with extraordinary ability in the arts was&nbsp;approved.</p></li>
-        <li><time datetime="2019">2019</time><p>my son Silvestre was&nbsp;born.</p><p>got my green&nbsp;card.</p><p>uploaded my first set to SoundCloud: <a href="https://soundcloud.com/alevizio/tropical-disco">Tropical&nbsp;Disco</a>.</p><p><a href="https://aerolab.co/">Aerolab</a> made Forbes Argentina's <a href="https://www.forbesargentina.com/liderazgo/30-promesas-forbes-2019-emprendedores-estan-construyendo-futuro-n1324">30&nbsp;Promesas</a>.</p></li>
-        <li><time datetime="2020">2020</time><p>joined <a href="https://www.linkedin.com/company/pachama/">Pachama</a> as a product&nbsp;designer.</p></li>
-        <li><time datetime="2021">2021</time><p>design systems with <a href="https://www.nngroup.com/">Nielsen Norman&nbsp;Group</a>.</p></li>
-        <li><time datetime="2022">2022</time><p>gave “design systems para todos” at <a href="https://friends.figma.com/events/details/figma-medellin-presents-design-systems-para-todos/">Friends of Figma&nbsp;Medellín</a>.</p><p>took <a href="https://joya-art.org/">Joya</a>, an art piece, to <a href="https://burningman.org/">Burning&nbsp;Man</a>.</p><p>Argentina won the World&nbsp;Cup&nbsp;again.</p></li>
-        <li><time datetime="2023">2023</time><p>seed investor in&nbsp;<a href="https://www.builtinsf.com/company/complexchaos">ComplexChaos</a>.</p></li>
-        <li><time datetime="2024">2024</time><p>senior product designer at&nbsp;<a href="https://www.linkedin.com/company/pachama/">Pachama</a>.</p><p>taught UX experts at <a href="https://www.mercadolibre.com.ar/">Mercado Libre</a>, with&nbsp;<a href="https://somosedison.com/">Edison</a>.</p></li>
-        <li><time datetime="2025">2025</time><p><a href="https://www.linkedin.com/company/pachama/">Pachama</a> was <a href="https://techcrunch.com/2025/11/10/consolidation-begins-to-hit-the-carbon-credit-market/">acquired by Carbon Direct</a>; stayed on as senior product&nbsp;designer.</p><p>product &amp; brand for <a href="https://www.earthscale.ai/">Earthscale</a>, <a href="https://www.limai.io/">Limai</a> and&nbsp;<a href="https://fu.do/">Fudo</a>.</p><p>Brad Frost's <a href="https://courses.bradfrost.com/courses/atomic-design">Atomic Design certification&nbsp;course</a>.</p><p>became a US&nbsp;citizen.</p></li>
-        <li><time datetime="2026">2026</time><p>founding designer at <a href="https://www.bocho.com/">Bocho</a>&nbsp;(<a href="https://www.planta.co/">Planta</a>).</p><p>founding designer at&nbsp;<a href="https://djooni.com">Djooni</a>.</p><p>the website for <a href="https://messa.ai/">Messa</a>, product &amp; brand for&nbsp;<a href="https://www.pausa.co/">Pausa</a>.</p><p><a href="https://globestudio.app">globestudio</a> — open-source dotted maps &amp; 3d&nbsp;globes.</p><p><a href="https://curb.guide/">curb</a> — know where to park in sf. in <a href="https://www.sfgate.com/local/article/sf-street-sweeping-app-22317534.php">SFGate</a> and The Dissent&nbsp;SF.</p><p><a href="https://saboteurs.app/">saboteurs</a> — squad stealth for iphone, in&nbsp;beta.</p></li>
-      </ol>
+           crawlers that never run its script. Change the two together.
+           Here it reads newest first, in five chapters; each is a details
+           element, closed for readers but still in the HTML. -->
+      <section class="section" aria-labelledby="timeline">
+        <h2 id="timeline">How I got here</h2>
+        <div>
+          <p>The timeline at the foot of <a href="/">alevizio.com</a>, in his own&nbsp;words.</p>
+          <div class="chapters">
+          <details class="chapter" open>
+            <summary><span class="co">now</span><span class="when">2026</span><span class="arrow" aria-hidden="true">↓</span></summary>
+            <ol class="timeline">
+              <li><time datetime="2026">2026</time><p>founding designer at <a href="https://www.bocho.com/">Bocho</a>&nbsp;(<a href="https://www.planta.co/">Planta</a>).</p><p>founding designer at&nbsp;<a href="https://djooni.com">Djooni</a>.</p><p>the website for <a href="https://messa.ai/">Messa</a>, product &amp; brand for&nbsp;<a href="https://www.pausa.co/">Pausa</a>.</p><p><a href="https://globestudio.app">globestudio</a>: open-source dotted maps &amp; 3d&nbsp;globes.</p><p><a href="https://curb.guide/">curb</a>: know where to park in sf. in <a href="https://www.sfgate.com/local/article/sf-street-sweeping-app-22317534.php">SFGate</a> and The Dissent&nbsp;SF.</p><p><a href="https://saboteurs.app/">saboteurs</a>: squad stealth for iphone, in&nbsp;beta.</p></li>
+            </ol>
+          </details>
+          <details class="chapter">
+            <summary><span class="co">Pachama</span><span class="when">2020&nbsp;to&nbsp;2025</span><span class="arrow" aria-hidden="true">↓</span></summary>
+            <ol class="timeline">
+              <li><time datetime="2025">2025</time><p><a href="https://www.linkedin.com/company/pachama/">Pachama</a> was <a href="https://techcrunch.com/2025/11/10/consolidation-begins-to-hit-the-carbon-credit-market/">acquired by Carbon Direct</a>; stayed on as senior product&nbsp;designer.</p><p>product &amp; brand for <a href="https://www.earthscale.ai/">Earthscale</a>, <a href="https://www.limai.io/">Limai</a> and&nbsp;<a href="https://fu.do/">Fudo</a>.</p><p>Brad Frost's <a href="https://courses.bradfrost.com/courses/atomic-design">Atomic Design certification&nbsp;course</a>.</p><p>became a US&nbsp;citizen.</p></li>
+              <li><time datetime="2024">2024</time><p>senior product designer at&nbsp;<a href="https://www.linkedin.com/company/pachama/">Pachama</a>.</p><p>taught UX experts at <a href="https://www.mercadolibre.com.ar/">Mercado Libre</a>, with&nbsp;<a href="https://somosedison.com/">Edison</a>.</p></li>
+              <li><time datetime="2023">2023</time><p>seed investor in&nbsp;<a href="https://www.builtinsf.com/company/complexchaos">ComplexChaos</a>.</p></li>
+              <li><time datetime="2022">2022</time><p>gave “design systems para todos” at <a href="https://friends.figma.com/events/details/figma-medellin-presents-design-systems-para-todos/">Friends of Figma&nbsp;Medellín</a>.</p><p>took <a href="https://joya-art.org/">Joya</a>, an art piece, to <a href="https://burningman.org/">Burning&nbsp;Man</a>.</p><p>Argentina won the World&nbsp;Cup&nbsp;again.</p></li>
+              <li><time datetime="2021">2021</time><p>design systems with <a href="https://www.nngroup.com/">Nielsen Norman&nbsp;Group</a>.</p></li>
+              <li><time datetime="2020">2020</time><p>joined <a href="https://www.linkedin.com/company/pachama/">Pachama</a> as a product&nbsp;designer.</p></li>
+            </ol>
+          </details>
+          <details class="chapter">
+            <summary><span class="co">Aerolab</span><span class="when">2012&nbsp;to&nbsp;2019</span><span class="arrow" aria-hidden="true">↓</span></summary>
+            <ol class="timeline">
+              <li><time datetime="2019">2019</time><p>my son Silvestre was&nbsp;born.</p><p>got my green&nbsp;card.</p><p>uploaded my first set to SoundCloud: <a href="https://soundcloud.com/alevizio/tropical-disco">Tropical&nbsp;Disco</a>.</p><p><a href="https://aerolab.co/">Aerolab</a> made Forbes Argentina's <a href="https://www.forbesargentina.com/liderazgo/30-promesas-forbes-2019-emprendedores-estan-construyendo-futuro-n1324">30&nbsp;Promesas</a>.</p></li>
+              <li><time datetime="2018">2018</time><p>became <a href="https://aerolab.co/">Aerolab</a>'s&nbsp;CEO.</p><p><a href="https://aerolab.co/cartoon-network">Cartoon Network's&nbsp;site</a>.</p><p><a href="https://uselullaby.com/">Lullaby</a>, a free treatment for&nbsp;tinnitus.</p><p><a href="https://www.su.org/">Singularity University</a>'s executive program in&nbsp;innovation.</p><p>joined <a href="https://eonetwork.org/">EO</a>, the Entrepreneurs'&nbsp;Organization.</p><p>my O-1B visa for individuals with extraordinary ability in the arts was&nbsp;approved.</p></li>
+              <li><time datetime="2017">2017</time><p>moved to San Francisco as <a href="https://aerolab.co/">Aerolab</a>'s US&nbsp;manager.</p><p>taught UX design at <a href="https://www.digitalhouse.com/">Digital&nbsp;House</a>.</p><p>took <a href="https://pampawarro.org/">Pampa Warro</a> to <a href="https://fuegoaustral.org/">Fuego Austral</a>, for the first&nbsp;time.</p></li>
+              <li><time datetime="2015">2015</time><p>a new mobile banking app for <a href="https://aerolab.co/banco-galicia">Banco&nbsp;Galicia</a>.</p><p>a new brand and apps for Streema's <a href="https://aerolab.co/simpleradio">Simple&nbsp;Radio</a>.</p><p>taught <a href="https://platzi.com/cursos/product-designer/">product design</a> at <a href="https://platzi.com/">Platzi</a>, in&nbsp;Bogotá.</p></li>
+              <li><time datetime="2014">2014</time><p><a href="https://www.linkedin.com/in/heyimjuani/">Juani&nbsp;Ruiz&nbsp;Echazu</a> joined <a href="https://aerolab.co/">Aerolab</a> as the fourth&nbsp;partner.</p><p><a href="https://en.wikipedia.org/wiki/Popcorn_Time">Popcorn Time</a> launched: movies streamed over BitTorrent, to more than 100 million&nbsp;people.</p><p>took Popcorn Time to <a href="https://www.ycombinator.com/">Y Combinator</a> on my first trip to San Francisco; didn't get&nbsp;in.</p><p>helped organize <a href="https://aerolab.co/jsconf">JSConf Argentina</a> and did all its&nbsp;visuals.</p><p><a href="https://www.indiegogo.com/en/projects/josevigil/gesturekit-gesture-commands-for-mobile-interfaces">GestureKit</a> and its Indiegogo&nbsp;launch.</p></li>
+              <li><time datetime="2013">2013</time><p>creative director at&nbsp;<a href="https://aerolab.co/">Aerolab</a>.</p><p><a href="https://en.wikipedia.org/wiki/Lemon_Wallet">Lemon Wallet</a>'s marketing&nbsp;site.</p><p><a href="https://www.mural.co/">MURAL</a>'s first branding, back when it was&nbsp;Mural.ly.</p><p><a href="https://github.com/spolu/breach_core">Breach</a>, a browser in JavaScript, and <a href="https://acanohayluz.com/">AcáNoHayLuz</a>, a map of power&nbsp;cuts.</p></li>
+              <li><time datetime="2012">2012</time><p>joined <a href="https://aerolab.co/">Aerolab</a>, founded by <a href="https://www.linkedin.com/in/robertogonzalez/">Roberto&nbsp;Gonzalez</a> and <a href="https://www.linkedin.com/in/agustinlinenberg/">Agustin&nbsp;Linenberg</a>, as art director and third&nbsp;partner.</p></li>
+            </ol>
+          </details>
+          <details class="chapter">
+            <summary><span class="co">design school and first&nbsp;jobs</span><span class="when">2004&nbsp;to&nbsp;2010</span><span class="arrow" aria-hidden="true">↓</span></summary>
+            <ol class="timeline">
+              <li><time datetime="2010">2010</time><p>Potreros won a silver&nbsp;FIP.</p></li>
+              <li><time datetime="2009">2009</time><p>art direction at&nbsp;Underground.</p></li>
+              <li><time datetime="2008">2008</time><p>ran <a href="https://www.adidas.com.ar/">adidas</a>' Proyecto Potreros at <a href="https://www.arthur-newton.com/">Arthur Newton Communications</a>: football pitches in 23&nbsp;towns.</p></li>
+              <li><time datetime="2007">2007</time><p>graphic designer at <a href="https://www.arthur-newton.com/">Arthur Newton&nbsp;Communications</a>.</p><p>a year of web design at <a href="https://www.imagecampus.edu.ar/">Image&nbsp;Campus</a>.</p></li>
+              <li><time datetime="2006">2006</time><p>finished graphic design at <a href="https://www.ort.edu.ar/">ORT</a>, then started visual communication design at&nbsp;<a href="https://unr.edu.ar/">UNR</a>.</p><p>digital image design at <a href="https://www.imagecampus.edu.ar/">Image&nbsp;Campus</a>.</p></li>
+              <li><time datetime="2004">2004</time><p>started graphic design at&nbsp;<a href="https://www.ort.edu.ar/">ORT</a>.</p></li>
+            </ol>
+          </details>
+          <details class="chapter">
+            <summary><span class="co">growing&nbsp;up</span><span class="when">1985&nbsp;to&nbsp;2003</span><span class="arrow" aria-hidden="true">↓</span></summary>
+            <ol class="timeline">
+              <li><time datetime="2003">2003</time><p>finished high&nbsp;school.</p></li>
+              <li><time datetime="2000">2000</time><p>started <a href="https://soundcloud.com/alevizio">djing</a> at fiestas de&nbsp;15.</p></li>
+              <li><time datetime="1998">1998</time><p>back to Buenos Aires, to <a href="https://stgeorges.edu.ar/">St George's&nbsp;College</a>.</p></li>
+              <li><time datetime="1995">1995</time><p>moved to the US, to Lake Forest,&nbsp;Illinois.</p><p>started junior high&nbsp;there.</p></li>
+              <li><time datetime="1989">1989</time><p>primary school at <a href="https://www.madrid-soto.kingscollegeschools.org/en">King's College</a> in&nbsp;Madrid.</p></li>
+              <li><time datetime="1986">1986</time><p>moved to Madrid,&nbsp;Spain.</p><p>Argentina won the World&nbsp;Cup.</p></li>
+              <li><time datetime="1985">1985</time><p>born in Buenos Aires,&nbsp;Argentina.</p></li>
+            </ol>
+          </details>
+          </div>
+        </div>
+      </section>
 
-      <h2>Elsewhere</h2>
-      <p class="links">
-        <a href="https://www.linkedin.com/in/alevizio/">LinkedIn</a>
-        <a href="https://dribbble.com/alevizio">Dribbble</a>
-        <a href="https://github.com/alevizio">GitHub</a>
-        <a href="https://x.com/alevizio">X</a>
-        <a href="https://www.instagram.com/alevizio">Instagram</a>
-        <a href="https://soundcloud.com/alevizio">SoundCloud</a>
-      </p>
+      <section class="section" aria-labelledby="faq">
+        <h2 id="faq">Frequently asked</h2>
+        <dl class="faq">
+          <dt>Who is Alejandro&nbsp;Vizio?</dt>
+          <dd>Alejandro Vizio (alevizio) is a product and brand designer based in San Francisco. He is unusual in owning both sides of a company's design, the product (interface, UX, design systems) and the brand (identity, visual language), and treating them as one system. He was a partner and later CEO at Aerolab and led design at Pachama, now Carbon&nbsp;Direct.</dd>
 
-      <h2>Talks &amp; mentions</h2>
-      <ul class="mentions">
-        <li><a href="https://friends.figma.com/events/details/figma-medellin-presents-design-systems-para-todos/">Friends of Figma Medellín — “Design systems para todos” (talk)</a></li>
-        <li><a href="https://www.crunchbase.com/person/alejandro-vizio">Crunchbase — Alejandro Vizio</a></li>
-        <li><a href="https://theorg.com/org/pachama/teams/product-and-design-team">The Org — Pachama product &amp; design team</a></li>
-      </ul>
+          <dt>What does Alejandro Vizio&nbsp;do?</dt>
+          <dd>He designs product and brand as a single system, so a company's interface and identity feel like one thing, from early concepts to polished design systems used by real people. His work spans product design, interaction design, design systems, and brand identity, with a climate-tech&nbsp;through-line.</dd>
 
-      <h2>Contact</h2>
-      <p><a href="mailto:viziomas@gmail.com">viziomas@gmail.com</a></p>
+          <dt>What companies has Alejandro Vizio worked&nbsp;with?</dt>
+          <dd>Aerolab (partner and later CEO, 8+ years) and Pachama (5+ years), a forest-carbon company acquired by Carbon Direct in 2025. On product and brand: Planta, Messa, Earthscale, Limai, Fudo, and&nbsp;Djooni.</dd>
 
-      <a class="home" href="/">← alevizio.com</a>
+          <dt>Where is Alejandro Vizio&nbsp;based?</dt>
+          <dd>San Francisco, California, USA. He works with startups and technology companies, with a through-line in climate and sustainability via Pachama and&nbsp;Earthscale.</dd>
 
-      <footer>Alejandro Vizio — Product &amp; Brand Designer, San Francisco. Updated 2026.</footer>
+          <dt>Is Alejandro Vizio also a&nbsp;DJ?</dt>
+          <dd>Yes. Outside of design, Alejandro is a DJ and music producer of electronic music. It is part of his wider creative life, separate from his professional design&nbsp;practice.</dd>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="elsewhere">
+        <h2 id="elsewhere">Elsewhere</h2>
+        <p class="links">
+          <a href="https://www.linkedin.com/in/alevizio/">LinkedIn</a>
+          <a href="https://dribbble.com/alevizio">Dribbble</a>
+          <a href="https://github.com/alevizio">GitHub</a>
+          <a href="https://x.com/alevizio">X</a>
+          <a href="https://www.instagram.com/alevizio">Instagram</a>
+          <a href="https://soundcloud.com/alevizio">SoundCloud</a>
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="mentions">
+        <h2 id="mentions">Talks &amp; mentions</h2>
+        <ul class="mentions">
+          <li><a href="https://friends.figma.com/events/details/figma-medellin-presents-design-systems-para-todos/">Friends of Figma Medellín: “Design systems para todos”&nbsp;(talk)</a></li>
+          <li><a href="https://www.crunchbase.com/person/alejandro-vizio">Crunchbase: Alejandro&nbsp;Vizio</a></li>
+          <li><a href="https://theorg.com/org/pachama/teams/product-and-design-team">The Org: Pachama product &amp; design&nbsp;team</a></li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <p><a href="mailto:viziomas@gmail.com">viziomas@gmail.com</a></p>
+      </section>
+
+      <footer class="foot">
+        <a class="home" href="/">← alevizio.com</a>
+        <p>Alejandro Vizio, Product &amp; Brand Designer, San Francisco. Updated&nbsp;2026.</p>
+      </footer>
     </main>
+    <script>
+      /* The film beside the cursor on a Selected work row with a case study:
+         the homepage's HoverVideoPreview, without React. Only for a mouse,
+         and not with reduced motion (the card chases the cursor); the row is
+         a plain link either way. A film is fetched the first time its row is
+         hovered. */
+      (function () {
+        var rows = document.querySelectorAll("a.row[data-film]");
+        var mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+        if (!rows.length || !mouse.matches) return;
+        var card = document.createElement("div");
+        card.className = "peek";
+        card.setAttribute("aria-hidden", "true");
+        var box = document.createElement("div");
+        var video = document.createElement("video");
+        video.muted = true; video.loop = true; video.playsInline = true; video.preload = "none";
+        var caption = document.createElement("p");
+        caption.textContent = "view case study →";
+        box.appendChild(video); box.appendChild(caption); card.appendChild(box);
+        document.body.appendChild(card);
+        var W = 320, H = 224, EDGE = 16;
+        var x = 0, y = 0, toX = 0, toY = 0, shown = false, frame = 0;
+        /* Right of the cursor and above it; flipped where it would not fit. */
+        var aim = function (e) {
+          toX = e.clientX + 28 + W <= window.innerWidth - EDGE ? e.clientX + 28 : Math.max(EDGE, e.clientX - 28 - W);
+          var above = e.clientY - 20 - H;
+          toY = above >= EDGE ? above : Math.min(e.clientY + 72, window.innerHeight - H - EDGE);
+        };
+        var follow = function () {
+          x += (toX - x) * 0.22; y += (toY - y) * 0.22;
+          card.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+          frame = shown ? requestAnimationFrame(follow) : 0;
+        };
+        Array.prototype.forEach.call(rows, function (row) {
+          row.addEventListener("pointerenter", function (e) {
+            if (e.pointerType !== "mouse" || still.matches) return;
+            var film = row.getAttribute("data-film");
+            if (video.getAttribute("src") !== film) {
+              video.poster = row.getAttribute("data-poster");
+              video.src = film;
+            }
+            var playing = video.play();
+            if (playing && playing.catch) playing.catch(function () {});
+            aim(e); x = toX; y = toY;
+            shown = true;
+            card.classList.add("on");
+            if (!frame) frame = requestAnimationFrame(follow);
+          });
+          row.addEventListener("pointermove", aim);
+          row.addEventListener("pointerleave", function () {
+            shown = false;
+            card.classList.remove("on");
+            video.pause();
+          });
+        });
+      })();
+    </script>
   </body>
 </html>

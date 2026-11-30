@@ -5,6 +5,10 @@
  * view), where the staircase reads "/\/". markFrame draws it at any turn about
  * the vertical axis, with exact hidden lines, as SVG path data: the bar is one
  * prism, 10 faces and 24 edges, so no WebGL is needed.
+ *
+ * public/about.html and public/404.html are plain pages outside the bundle,
+ * so each carries a compiled copy of this file next to its mark. After a
+ * change here, make that line again with the command written above it there.
  */
 
 type Vec3 = [number, number, number];
