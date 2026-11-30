@@ -146,7 +146,7 @@ export default function AnimatedLanding() {
             animate={{ opacity: 1, y: 0, ...sharp }}
             transition={{ duration: 0.6, delay: 0.25, ease: EASE }}
           >
-            I bring clarity to complex ideas, from early concepts to polished systems used by real people. Previously at{" "}
+            I’m Alejandro Vizio. I bring clarity to complex ideas, from early concepts to polished systems used by real people. Previously at{" "}
             <InlineLink href="https://www.linkedin.com/company/pachama/">Pachama</InlineLink>, acquired by{" "}
             <InlineLink href="https://relae.co/">Relae</InlineLink>; now building{" "}
             <InlineLink href="https://djooni.com">Djooni</InlineLink> and building products at{" "}
