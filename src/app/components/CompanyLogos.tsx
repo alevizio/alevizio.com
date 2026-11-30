@@ -27,7 +27,7 @@ export const companies: Company[] = [
     name: "Pachama",
     url: "https://www.linkedin.com/company/pachama/",
     height: "h-[32px]",
-    tag: { text: "acquired by Carbon Direct", url: "https://techcrunch.com/2025/11/10/consolidation-begins-to-hit-the-carbon-credit-market/" },
+    tag: { text: "acquired by Relae", url: "https://techcrunch.com/2025/11/10/consolidation-begins-to-hit-the-carbon-credit-market/" },
     years: "5+ yrs",
     // Ten seconds of the case study, filmed live from it: the canopy hero,
     // See carbon, the dot map, the site, Explore, Manoa, Assess land, the
@@ -250,7 +250,7 @@ const Logo = ({
     href={caseStudy ? caseStudy.href : company.url}
     {...(caseStudy ? {} : { target: "_blank", rel: "noopener noreferrer" })}
     className="group relative"
-    title={caseStudy ? `${company.name} — case study` : company.name}
+    title={caseStudy ? `${company.name} case study` : company.name}
     onPointerEnter={
       caseStudy
         ? (e) => {
@@ -267,10 +267,14 @@ const Logo = ({
   >
     {/* The logo at 80% ink, fading on hover; the pills under it keep theirs. */}
     <div className={`opacity-80 transition-opacity duration-300 group-hover:opacity-50 ${logoBoxHeight ? `flex ${logoBoxHeight} items-center` : ""}`}>
+      {/* Named, so the link reads "Planta" to a screen reader: without it a
+          logo link's only name was its title tooltip. */}
       <svg
         viewBox={company.viewBox}
         className={`${company.height} w-auto scale-100 origin-left`}
         fill={LOGO_COLOR}
+        role="img"
+        aria-label={company.name}
       >
         {company.svgTransform ? (
           <g transform={company.svgTransform}>
@@ -287,9 +291,11 @@ const Logo = ({
     </div>
     {/* Tenure bubble + tag in one row, the case study's pill under them, all
         absolutely positioned so their width never widens the logo cell
-        (keeps logo columns aligned). */}
+        (keeps logo columns aligned). w-max: without it the box is only as
+        wide as the logo above, and a pill longer than its logo lost its
+        arrow's head ("new case study" under Pausa, on phones). */}
     {(company.years || company.tag || caseStudy) && (
-      <div className="absolute left-0 top-full mt-2 grid justify-items-start gap-1.5 whitespace-nowrap">
+      <div className="absolute left-0 top-full mt-2 grid w-max justify-items-start gap-1.5 whitespace-nowrap">
         {(company.years || company.tag) && (
           <div className="flex flex-row items-center whitespace-nowrap">
             {company.tag &&

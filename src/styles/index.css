@@ -3,6 +3,18 @@
 @import './theme.css';
 @import './lifeline.css';
 
+/* One focus look on every page: a 2px ink outline, 3px off. In the base
+   layer, so a component's own focus utilities still win (the project cards
+   draw theirs inside: their pixel corners clip anything outside).
+   about.html and 404.html carry the same rule. */
+@layer base {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #1e1e1e;
+    outline-offset: 3px;
+  }
+}
+
 /* Small single-step pixel corners for badges/pills. */
 .pixel-corners-sm {
   border-radius: 0;
