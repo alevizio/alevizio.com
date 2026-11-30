@@ -187,7 +187,7 @@
 
       /* How I got here: five chapters, the newest first and open. Each is a
          details element, so the years of a closed one are still in the HTML. */
-      .chapters { margin-top: 28px; border-top: 1px solid var(--line); }
+      .chapter:first-child summary { padding-top: 0; }
       /* A chapter's row: its name, its years and the arrow on one line. */
       .chapter summary { grid-template-columns: 1fr auto auto; grid-template-areas: "co when go"; cursor: pointer; }
       .chapter summary::-webkit-details-marker { display: none; }
@@ -311,10 +311,10 @@
       <section class="section" aria-labelledby="about">
         <h2 id="about">About</h2>
         <div class="prose">
-          <p class="lede">Alejandro Vizio is a product and brand designer based in San Francisco who designs product and brand as <strong>one system</strong>, so a company's interface and its identity feel like a single&nbsp;thing.</p>
-          <p>Most designers do product or brand. Alejandro does both, and treats them as one: the interface, the UX, the design system, and the visual identity, shaped together from early concepts to polished systems used by real&nbsp;people.</p>
-          <p>He was a partner and later CEO at <strong>Aerolab</strong> (8+ years) and led design at <strong>Pachama</strong> (5+ years), a forest-carbon company acquired by <strong>Carbon Direct</strong> in 2025. Climate and sustainability run through his work via Pachama and&nbsp;Earthscale.</p>
-          <p>Beyond that, he has worked on product and brand for Planta, Messa, Earthscale, Limai, Fudo, and Djooni. Outside design, he is also a DJ and music&nbsp;producer.</p>
+          <p class="lede">I'm a product and brand designer based in San Francisco who designs product and brand as <strong>one system</strong>, so a company's interface and its identity feel like a single&nbsp;thing.</p>
+          <p>Most designers do product or brand. I do both, and treat them as one: the interface, the UX, the design system, and the visual identity, shaped together from early concepts to polished systems used by real&nbsp;people.</p>
+          <p>I was a partner and later CEO at <strong>Aerolab</strong> (8+ years) and led design at <strong>Pachama</strong> (5+ years), a forest-carbon company acquired by <strong>Carbon Direct</strong> in 2025. Climate and sustainability run through my work via Pachama and&nbsp;Earthscale.</p>
+          <p>Beyond that, I have worked on product and brand for Planta, Messa, Earthscale, Limai, Fudo, Djooni, and Pausa. Outside design, I'm also a DJ and music&nbsp;producer.</p>
         </div>
       </section>
 
@@ -352,8 +352,6 @@
       <section class="section" aria-labelledby="timeline">
         <h2 id="timeline">How I got here</h2>
         <div>
-          <p>The timeline at the foot of <a href="/">alevizio.com</a>, in his own&nbsp;words.</p>
-          <div class="chapters">
           <details class="chapter" open>
             <summary><span class="co">now</span><span class="when">2026</span><span class="arrow" aria-hidden="true">↓</span></summary>
             <ol class="timeline">
@@ -406,7 +404,6 @@
               <li><time datetime="1985">1985</time><p>born in Buenos Aires,&nbsp;Argentina.</p></li>
             </ol>
           </details>
-          </div>
         </div>
       </section>
 
