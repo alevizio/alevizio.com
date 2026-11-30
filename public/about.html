@@ -30,7 +30,7 @@
           "url": "https://alevizio.com/about",
           "name": "About Alejandro Vizio",
           "dateCreated": "2026-06-05",
-          "dateModified": "2026-10-16",
+          "dateModified": "2026-11-30",
           "mainEntity": { "@id": "https://alevizio.com/#person" }
         },
         {
@@ -121,7 +121,7 @@
         /* The page's large text: the first sentence, the work index, the chapters. */
         --large: clamp(20px, 2.1vw, 30px);
         /* The four columns the work index and the timeline share on wide screens. */
-        --cols: minmax(0, 1.2fr) minmax(0, 2fr) 6.5em 7.5em;
+        --cols: minmax(0, 1.3fr) minmax(0, 1.9fr) 6.5em 9.5em;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body {
@@ -157,9 +157,10 @@
       .prose p + p { margin-top: 20px; }
       .prose .lede { font-size: var(--large); line-height: 1.25; max-width: 30em; margin-bottom: 28px; }
 
-      /* Selected work: a text index. A row with a case study is a link, and
-         with a mouse it shows that case study's film beside the cursor (the
-         script at the foot of the page), as the homepage's logos do. */
+      /* Selected work and own projects: a text index. A row with a case
+         study or a site is a link, and with a mouse it shows a film or a
+         picture of it beside the cursor (the script at the foot of the
+         page), as the homepage's logos and cards do. */
       ul, ol { list-style: none; }
       .index li, .chapter { border-bottom: 1px solid var(--line); }
       .row, .chapter summary { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 2px; align-items: baseline; padding: 16px 0; }
@@ -176,7 +177,8 @@
       .peek > div { width: 320px; overflow: hidden; border-radius: 8px; background: var(--ink); box-shadow: 0 24px 64px -16px rgba(30,30,30,0.45); scale: 0.92; transition: scale 250ms cubic-bezier(0.22, 1, 0.36, 1); }
       .peek.on { opacity: 1; }
       .peek.on > div { scale: 1; }
-      .peek video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+      .peek video, .peek img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+      .peek [hidden] { display: none; }
       .peek p { background: var(--cream); padding: 8px 12px; font-size: 11px; letter-spacing: 0.05em; line-height: 1.5; }
 
       .faq dt { font-weight: 500; margin-top: 26px; }
@@ -331,6 +333,18 @@
         </ul>
       </section>
 
+      <!-- The projects of his own that the homepage shows as cards, with the
+           cards' words and badges. -->
+      <section class="section" aria-labelledby="own">
+        <h2 id="own">Own projects</h2>
+        <ul class="index">
+          <li><a class="row" href="https://globestudio.app" target="_blank" rel="noopener noreferrer" data-film="/work/globestudio-preview.mp4" data-poster="/work/globestudio-preview-poster.jpg" data-label="globestudio.app"><span class="co">globestudio</span><span class="meta">open-source dotted maps &amp; 3d globes for&nbsp;designers</span><span class="when">open source</span><span class="go">globestudio.app <span aria-hidden="true">→</span></span></a></li>
+          <li><a class="row" href="https://curb.guide/" target="_blank" rel="noopener noreferrer" data-image="/work/curb-og.jpg" data-label="curb.guide"><span class="co">curb</span><span class="meta">know where to park in sf: sweeping times block by&nbsp;block</span><span class="when">free</span><span class="go">curb.guide <span aria-hidden="true">→</span></span></a></li>
+          <li><a class="row" href="https://saboteurs.app/" target="_blank" rel="noopener noreferrer" data-film="/work/saboteurs-preview.mp4" data-poster="/work/saboteurs-preview-poster.jpg" data-label="saboteurs.app"><span class="co">saboteurs</span><span class="meta">squad stealth for iphone: read the patrols, get out&nbsp;unseen</span><span class="when">in beta</span><span class="go">saboteurs.app <span aria-hidden="true">→</span></span></a></li>
+          <li><a class="row" href="https://horacero.app/" target="_blank" rel="noopener noreferrer" data-image="/work/horacero-og.jpg" data-label="horacero.app"><span class="co">hora cero</span><span class="meta">buenos aires,&nbsp;1958</span><span class="when">coming soon</span><span class="go">horacero.app <span aria-hidden="true">→</span></span></a></li>
+        </ul>
+      </section>
+
       <!-- The timeline at the foot of the homepage, line for line, for
            crawlers that never run its script. Change the two together.
            Here it reads newest first, in five chapters; each is a details
@@ -448,13 +462,14 @@
       </footer>
     </main>
     <script>
-      /* The film beside the cursor on a Selected work row with a case study:
-         the homepage's HoverVideoPreview, without React. Only for a mouse,
+      /* The card beside the cursor on an index row that links somewhere: a
+         case study's film, or a film or picture of one of his own projects.
+         The homepage's HoverVideoPreview, without React. Only for a mouse,
          and not with reduced motion (the card chases the cursor); the row is
-         a plain link either way. A film is fetched the first time its row is
-         hovered. */
+         a plain link either way. A film or picture is fetched the first time
+         its row is hovered. */
       (function () {
-        var rows = document.querySelectorAll("a.row[data-film]");
+        var rows = document.querySelectorAll("a.row[data-film], a.row[data-image]");
         var mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
         var still = window.matchMedia("(prefers-reduced-motion: reduce)");
         if (!rows.length || !mouse.matches) return;
@@ -464,9 +479,10 @@
         var box = document.createElement("div");
         var video = document.createElement("video");
         video.muted = true; video.loop = true; video.playsInline = true; video.preload = "none";
+        var picture = document.createElement("img");
+        picture.alt = "";
         var caption = document.createElement("p");
-        caption.textContent = "view case study →";
-        box.appendChild(video); box.appendChild(caption); card.appendChild(box);
+        box.appendChild(video); box.appendChild(picture); box.appendChild(caption); card.appendChild(box);
         document.body.appendChild(card);
         var W = 320, H = 224, EDGE = 16;
         var x = 0, y = 0, toX = 0, toY = 0, shown = false, frame = 0;
@@ -485,12 +501,20 @@
           row.addEventListener("pointerenter", function (e) {
             if (e.pointerType !== "mouse" || still.matches) return;
             var film = row.getAttribute("data-film");
-            if (video.getAttribute("src") !== film) {
-              video.poster = row.getAttribute("data-poster");
-              video.src = film;
+            var image = row.getAttribute("data-image");
+            video.hidden = !film;
+            picture.hidden = !image;
+            if (film) {
+              if (video.getAttribute("src") !== film) {
+                video.poster = row.getAttribute("data-poster");
+                video.src = film;
+              }
+              var playing = video.play();
+              if (playing && playing.catch) playing.catch(function () {});
+            } else if (picture.getAttribute("src") !== image) {
+              picture.src = image;
             }
-            var playing = video.play();
-            if (playing && playing.catch) playing.catch(function () {});
+            caption.textContent = (row.getAttribute("data-label") || "view case study") + " →";
             aim(e); x = toX; y = toY;
             shown = true;
             card.classList.add("on");
