@@ -158,7 +158,7 @@ export default function AnimatedLanding() {
           </motion.p>
           <motion.button
             onClick={handleCopyEmail}
-            className="text-[16px] md:text-[clamp(14px,1.25vw,18px)] font-semibold text-[#1E1E1E] cursor-pointer bg-transparent border-none p-0 text-left relative after:content-[''] after:absolute after:left-0 after:bottom-[-2px] after:h-[1px] after:bg-[#1E1E1E] after:w-0 hover:after:w-full after:transition-all after:duration-300 hover:opacity-80 transition-opacity"
+            className="text-[16px] md:text-[clamp(14px,1.25vw,18px)] font-semibold text-[#1E1E1E] cursor-pointer bg-transparent border-none p-0 text-left relative after:content-[''] after:absolute after:left-0 after:bottom-[-2px] after:h-[1px] after:bg-[#1E1E1E] after:w-0 hover:after:w-full after:transition-all after:duration-300"
             style={{ fontVariationSettings: "'wdth' 100" }}
             initial={{ opacity: 0, y: 15, ...blurred }}
             animate={{ opacity: 1, y: 0, ...sharp }}

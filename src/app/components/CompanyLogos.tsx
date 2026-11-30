@@ -292,8 +292,9 @@ const Logo = ({
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
   >
-    {/* The logo at 80% ink, fading on hover; the pills under it keep theirs. */}
-    <div className={`opacity-80 transition-opacity duration-300 group-hover:opacity-50 ${logoBoxHeight ? `flex ${logoBoxHeight} items-center` : ""}`}>
+    {/* The logo at 80% ink, full under the pointer (the pointer adds ink, on
+        every page); the pills under it keep theirs. */}
+    <div className={`opacity-80 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${logoBoxHeight ? `flex ${logoBoxHeight} items-center` : ""}`}>
       {/* Named, so the link reads "Planta" to a screen reader: without it a
           logo link's only name was its title tooltip. */}
       <svg

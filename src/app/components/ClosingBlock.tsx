@@ -33,7 +33,7 @@ export const ClosingBlock = ({
         // Below md the size follows the column, so "something meaningful →"
         // (kept together with no-break spaces, 11.6em wide) always fits on
         // the second line: 22px on a 320px phone, the headline's 28px from 390.
-        className="relative cursor-pointer border-none bg-transparent p-0 text-left text-[clamp(22px,calc(8.4vw-4.8px),28px)] font-normal leading-[1.05] md:text-[clamp(28px,4vw,52px)] after:absolute after:bottom-[-4px] after:left-0 after:h-px after:w-0 after:bg-[#1E1E1E] after:transition-all after:duration-300 after:content-[''] hover:after:w-full"
+        className="relative cursor-pointer border-none bg-transparent p-0 text-left text-[clamp(22px,calc(8.4vw-4.8px),28px)] font-normal leading-[1.05] md:text-[clamp(28px,4vw,52px)] after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-0 after:bg-[#1E1E1E] after:transition-all after:duration-300 after:content-[''] hover:after:w-full"
       >
         {copied ? "email copied ✓" : "let's make something\u00a0meaningful\u00a0→"}
       </button>

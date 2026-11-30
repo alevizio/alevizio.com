@@ -1,9 +1,10 @@
 import { motion } from "motion/react";
 
-// An icon dims under the pointer. The dim is on the svg, not on its motion.a:
-// Motion writes the anchor's opacity inline, which beats any hover class
-// there (the icons never answered the pointer).
-const ICON = "transition-opacity group-hover:opacity-60";
+// The pointer adds ink, on every page: an icon rests at 70% and goes to full
+// under it. The opacity is on the svg, not on its motion.a: Motion writes
+// the anchor's opacity inline, which beats any hover class there (the icons
+// never answered the pointer).
+const ICON = "opacity-70 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100";
 
 /**
  * The six profiles as pixel icons, in a row. In the hero (`intro`) they fade
