@@ -91,14 +91,18 @@
       </script>
 
       <link rel="canonical" href="https://alevizio.com/" />
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-      <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-      <!-- Pre-hydration styling for the static identity block inside #root,
-           so the instant before React mounts looks like the site, not a bare page. -->
+      <!-- The font is this site's own file (see src/styles/fonts.css); fetched
+           at once, alongside the script and the stylesheet. -->
+      <link rel="preload" href="/fonts/instrument-sans-v4-latin.woff2" as="font" type="font/woff2" crossorigin />
+      <!-- The static identity block inside #root is for readers that never run
+           the script (crawlers, and visitors with scripts off, who get it
+           through the noscript rule below). With scripts on it stays unseen:
+           it used to show for a few frames, a page of plain text, before the
+           hero replaced it with an empty screen and its intro. -->
       <style>
         body { margin: 0; background: #dedbd1; color: #1e1e1e; }
         .static-identity {
+          visibility: hidden;
           max-width: 674px;
           padding: 48px 28px;
           font-family: "Instrument Sans", system-ui, sans-serif;
@@ -108,7 +112,11 @@
         .static-identity h1 { font-size: clamp(28px, 4vw, 52px); font-weight: 400; line-height: 1.15; margin: 0 0 24px; }
         .static-identity p { margin: 0 0 16px; max-width: 62ch; }
         .static-identity a { color: inherit; }
+        /* Going between this site's pages is a short cross-fade, not a cut
+           (browsers without it just cut). */
+        @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
       </style>
+      <noscript><style>.static-identity { visibility: visible; }</style></noscript>
       <title>Alejandro Vizio — Product & Brand Designer in San Francisco</title>
       <!-- Google Analytics -->
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRVRY4MMLZ"></script>
