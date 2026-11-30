@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
-import SlidingBlocks from "./SlidingBlocks";
+import MouseRipples from "./MouseRipples";
 import CompanyLogos from "./CompanyLogos";
 import GlobestudioCard from "./GlobestudioCard";
 import SaboteursCard from "./SaboteursCard";
@@ -45,10 +45,9 @@ const InlineLink = ({ href, children }: { href: string; children: ReactNode }) =
 // The intro. The text comes first: the headline word by word from 0.1 s,
 // the copy at 0.25 s, the button at 0.4 s, all there within a second (the
 // headline used to wait 1.1 s and the copy 1.7 s; on a slow phone the copy
-// counted as loaded at 4 s). Behind it the mark turns in (0 to 1.8 s) and
-// the background develops across the hero (0.6 to 2.2 s); then the icons,
-// the cards and the logos, from 2 s as before. Everything but the mark
-// rises out of a blur.
+// counted as loaded at 4 s). Behind it the mark turns in (0 to 1.8 s);
+// then the icons, the cards and the logos, from 2 s as before. Everything
+// but the mark rises out of a blur.
 // "& interaction" is one unit (a no-break space), so the last line never is
 // one word; the h1 also balances its lines where the browser can.
 const HEADLINE = "a relentless mind shaping product, brand &\u00a0interaction".split(" ");
@@ -90,11 +89,11 @@ export default function AnimatedLanding() {
       <a className={KEYBOARD_LINK} href="#career-timeline">
         skip to the timeline
       </a>
-      {/* The hero: the box the background covers. The dithered field (drawn
-          on the GPU, rippling under the mouse) fades out at its foot and
-          scrolls away with it, so the timeline sits on plain colour. */}
+      {/* The hero: the box the background covers. The background is the page
+          colour, rippling under the mouse (drawn on the GPU); it scrolls
+          away with the hero. */}
       <div className="relative flex flex-col">
-      <SlidingBlocks />
+      <MouseRipples />
       {/* Foreground Content */}
       {/* ≥lg: 140px all round (the cards sit top-right there). Below md:
           28px at the sides (it was 60px, a 270px column on a phone), and
