@@ -6,7 +6,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /**
  * The page's last screen, after the timeline (the page used to end on 1985
  * and blank paper): the hero's invitation again, at the headline's size, then
- * the six profiles and the way to the About page. The line copies the email
+ * the seven profiles and the way to the About page. The line copies the email
  * like the hero's button and shares its "copied" state. It rises out of a
  * blur as it scrolls into view, the way the hero's text does.
  */

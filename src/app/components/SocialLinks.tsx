@@ -7,12 +7,14 @@ import { motion } from "motion/react";
 const ICON = "opacity-70 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100";
 
 /**
- * The six profiles as pixel icons, in a row. In the hero (`intro`) they fade
+ * The seven profiles as pixel icons, in a row. In the hero (`intro`) they fade
  * in one by one at the end of the page's intro, from 2.1 s; anywhere else
  * they are simply there.
  */
 export const SocialLinks = ({ intro = false, className }: { intro?: boolean; className?: string }) => (
-  <div className={`flex items-center gap-7 ${className ?? ""}`}>
+  // gap-5 below 375px: seven icons at gap-7 are 322px, wider than a 320px
+  // phone's column and margin.
+  <div className={`flex items-center gap-5 min-[375px]:gap-7 ${className ?? ""}`}>
     {/* LinkedIn - Pixelarticons Pro */}
     <motion.a href="https://www.linkedin.com/in/alevizio/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="group text-[#1E1E1E]" initial={intro ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 2.1 }}>
       <svg className={ICON} width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -47,6 +49,12 @@ export const SocialLinks = ({ intro = false, className }: { intro?: boolean; cla
     <motion.a href="https://soundcloud.com/alevizio" aria-label="SoundCloud" target="_blank" rel="noopener noreferrer" className="group text-[#1E1E1E]" initial={intro ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 2.6 }}>
       <svg className={ICON} width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <rect x="4" y="12" width="4" height="2"/><rect x="2" y="14" width="2" height="4"/><rect x="4" y="18" width="4" height="2"/><rect x="8" y="6" width="2" height="12"/><rect x="18" y="6" width="2" height="12"/><rect x="12" y="14" width="2" height="4"/><rect x="14" y="12" width="4" height="2"/><rect x="14" y="18" width="4" height="2"/><rect x="10" y="4" width="8" height="2"/>
+      </svg>
+    </motion.a>
+    {/* YouTube - drawn here in the other icons' pixels: a screen with a play mark */}
+    <motion.a href="https://www.youtube.com/@AlejandroVizio" aria-label="YouTube" target="_blank" rel="noopener noreferrer" className="group text-[#1E1E1E]" initial={intro ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 2.7 }}>
+      <svg className={ICON} width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="4" width="12" height="2"/><rect x="6" y="18" width="12" height="2"/><rect x="2" y="8" width="2" height="8"/><rect x="20" y="8" width="2" height="8"/><rect x="4" y="6" width="2" height="2"/><rect x="18" y="6" width="2" height="2"/><rect x="4" y="16" width="2" height="2"/><rect x="18" y="16" width="2" height="2"/><rect x="10" y="8" width="2" height="8"/><rect x="12" y="10" width="2" height="4"/>
       </svg>
     </motion.a>
   </div>
