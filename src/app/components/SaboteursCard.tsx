@@ -23,7 +23,7 @@ export default function SaboteursCard() {
       style={{ fontVariationSettings: "'wdth' 100" }}
       initial={{ opacity: 0, x: 24 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.8, delay: 2.24, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.8, delay: 2.36, ease: [0.22, 1, 0.36, 1] }}
       onPointerEnter={(e) => {
         if (e.pointerType === "mouse")
           setPreviewEntry({ x: e.clientX, y: e.clientY });

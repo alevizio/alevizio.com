@@ -5,7 +5,7 @@ import CompanyLogos from "./CompanyLogos";
 import GlobestudioCard from "./GlobestudioCard";
 import SaboteursCard from "./SaboteursCard";
 import CurbCard from "./CurbCard";
-import HoraCeroCard from "./HoraCeroCard";
+import MeanwhereCard from "./MeanwhereCard";
 import { LogoMark } from "./LogoMark";
 import { SocialLinks } from "./SocialLinks";
 import { ClosingBlock } from "./ClosingBlock";
@@ -71,13 +71,14 @@ export default function AnimatedLanding() {
   };
 
   const large = useLarge();
-  // Globestudio → curb → saboteurs → hora cero (a slim line under saboteurs).
+  // Meanwhere (the newest) → Globestudio → curb → saboteurs. Hora Cero's
+  // slim line (HoraCeroCard.tsx) is out for now.
   const cards = (
     <>
+      <MeanwhereCard />
       <GlobestudioCard />
       <CurbCard />
       <SaboteursCard />
-      <HoraCeroCard />
     </>
   );
 
