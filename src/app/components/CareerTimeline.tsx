@@ -612,6 +612,13 @@ const life = defineLifeline({
           ],
           image: preview("saboteurs", "the saboteurs trailer"),
         },
+        {
+          text: [
+            { type: "link", value: "meanwhere", href: "https://meanwhere.com/" },
+            { type: "text", value: ": a calm world clock for iphone, free on the App Store." },
+          ],
+          image: { src: "/work/meanwhere-og.jpg", alt: "meanwhere, a calm clock for the people who matter" },
+        },
       ],
     },
   },
