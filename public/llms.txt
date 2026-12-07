@@ -17,6 +17,14 @@ Owner & leadership level:
 Product & brand work:
 - Planta, Messa, Earthscale, Limai, Fudo, Djooni, Pausa
 
+## Own projects
+
+Designed and built on the side:
+- [Meanwhere](https://meanwhere.com/): a calm world clock and time zone planner for iPhone, free on the App Store
+- [Globestudio](https://globestudio.app): open-source dotted maps and 3D globes for designers
+- [CURB](https://curb.guide/): a free guide to where to park in San Francisco, with street sweeping times block by block
+- [Saboteurs](https://saboteurs.app/): a squad stealth game for iPhone, in beta
+
 ## Expertise
 
 - Product design (UX/UI, interaction, design systems)
